@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 23:15'
+updated_date: '2026-12-20 23:08'
 labels: []
 dependencies:
   - CR-1027
@@ -56,4 +56,6 @@ For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first pos
 2026-12-19: ported plcc-ng-devcontainer's 06f99741 as 16fe6ad3 on cr-1029-push-from-devcontainer: a failed backlog install now warns and postCreateCommand goes on; CONTRIBUTING says to rerun just that script. bin/test.bash 23/23. Unpushed.
 
 2026-12-19: PR #9 head is 16fe6ad3, open, draft, mergeable_state clean, no CI runs (known; see triage item 4). Copilot's 2026-12-18 review: no inline issues; one 'closer look' that fresh dev clones get no core.hooksPath. No change needed: the spec ('Where the shared clones live') sets hooksPath only on change-requests; dev's hooks run bin/check.py, which checks only backlog/, and that moves to change-requests in the split; dev takes changes only through PRs, where its check.yml runs check.py. The PR merges only in the cutover, after the split.
+
+2026-12-20: smoke test (AC 7) in the rebuilt plcc-ng-demo container. backlog task list listed CRs from /workspaces/change-requests (cutover step 7). gh: pushed branch cr-1029-smoke-test and opened draft PR #10, then closed it unmerged and deleted the branch. Direct push to main (fast-forward, --no-verify) rejected with GH013: pull request required; main unchanged at 7250708. This note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
