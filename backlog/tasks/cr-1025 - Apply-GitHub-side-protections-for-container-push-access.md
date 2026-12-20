@@ -9,7 +9,7 @@ updated_date: '2026-10-13 20:33'
 labels: []
 dependencies: []
 references:
-  - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
 type: chore
 project: course-materials-ng
 ordinal: 17000

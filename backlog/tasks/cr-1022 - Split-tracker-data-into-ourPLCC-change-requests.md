@@ -9,8 +9,8 @@ updated_date: '2026-12-19 23:47'
 labels: []
 dependencies: []
 references:
-  - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
-  - ../../dev-docs/specs/2026-10-13-change-requests-split-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-change-requests-split-design.md
 type: chore
 project: dev
 ordinal: 14000

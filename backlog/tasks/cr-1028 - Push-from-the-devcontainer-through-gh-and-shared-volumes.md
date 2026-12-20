@@ -11,7 +11,7 @@ dependencies:
   - CR-1024
   - CR-1027
 references:
-  - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
 type: chore
 project: languages-ng
 ordinal: 20000

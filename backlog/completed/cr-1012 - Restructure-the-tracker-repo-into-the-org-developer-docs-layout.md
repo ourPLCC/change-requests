@@ -10,7 +10,7 @@ labels: []
 milestone: m-0
 dependencies: []
 references:
-  - ../../dev-docs/specs/2026-10-10-org-developer-docs-design.md
+  - ../../../dev/dev-docs/specs/2026-10-10-org-developer-docs-design.md
 type: docs
 project: dev
 ---

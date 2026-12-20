@@ -10,7 +10,7 @@ labels: []
 dependencies:
   - CR-1013
 references:
-  - ../../dev-docs/specs/2026-10-11-plcc-ng-demo-migration-design.md
+  - ../../../dev/dev-docs/specs/2026-10-11-plcc-ng-demo-migration-design.md
 type: chore
 project: dev
 ordinal: 8000

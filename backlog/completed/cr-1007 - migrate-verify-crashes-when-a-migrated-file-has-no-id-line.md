@@ -16,7 +16,7 @@ project: dev
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-[verify.py](../../migrate/verify.py) calls `ID_RE.search(...).group(1)` on every task and draft file. A file without an `id:` line makes `search` return `None`, and verify dies with `AttributeError` instead of reporting which file is broken, which is the case it most needs to explain.
+[verify.py](../../../dev/migrate/verify.py) calls `ID_RE.search(...).group(1)` on every task and draft file. A file without an `id:` line makes `search` return `None`, and verify dies with `AttributeError` instead of reporting which file is broken, which is the case it most needs to explain.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -17,7 +17,7 @@ ordinal: 2000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-`assign_ids` in [plcc_ng.py](../../migrate/plcc_ng.py) takes `offset` as a parameter, but its range guard for the second file of a duplicated legacy number is hard-coded to `400 <= cr <= 499` and its message names plcc-ng's range. Reusing it for languages-ng (+500) or plcc-ng-demo (+800) would reject every duplicate number even though the ID it assigns is valid for that repo, which blocks CR-1000 and CR-1001 from sharing the tooling.
+`assign_ids` in [plcc_ng.py](../../../dev/migrate/plcc_ng.py) takes `offset` as a parameter, but its range guard for the second file of a duplicated legacy number is hard-coded to `400 <= cr <= 499` and its message names plcc-ng's range. Reusing it for languages-ng (+500) or plcc-ng-demo (+800) would reject every duplicate number even though the ID it assigns is valid for that repo, which blocks CR-1000 and CR-1001 from sharing the tooling.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

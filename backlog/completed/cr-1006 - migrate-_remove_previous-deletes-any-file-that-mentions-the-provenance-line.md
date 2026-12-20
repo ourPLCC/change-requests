@@ -17,7 +17,7 @@ ordinal: 3000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-`_remove_previous` in [plcc_ng.py](../../migrate/plcc_ng.py) deletes every tracker file whose text contains `Migrated from <project> #` anywhere. Migrated CRs carry that line as the last line of their description (just before the description end marker), but nothing stops a later CR or a hand-edited note from quoting it, and a re-run of the migration would then delete a CR it never created. No file is affected today; the risk grows once more repos are migrated and their CRs are discussed.
+`_remove_previous` in [plcc_ng.py](../../../dev/migrate/plcc_ng.py) deletes every tracker file whose text contains `Migrated from <project> #` anywhere. Migrated CRs carry that line as the last line of their description (just before the description end marker), but nothing stops a later CR or a hand-edited note from quoting it, and a re-run of the migration would then delete a CR it never created. No file is affected today; the risk grows once more repos are migrated and their CRs are discussed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

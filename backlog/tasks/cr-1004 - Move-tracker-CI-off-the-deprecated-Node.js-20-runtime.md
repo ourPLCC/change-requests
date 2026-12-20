@@ -14,7 +14,7 @@ project: dev
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-GitHub Actions annotates every run of the `check` workflow ([check.yml](../../.github/workflows/check.yml)) with a warning: the actions it uses target Node.js 20, which is deprecated, and are being forced onto a newer runtime. The workflow also pins `node-version: "20"` for installing the `backlog` CLI. Once Node.js 20 support is removed, CI could break or silently run on an untested runtime.
+GitHub Actions annotates every run of the `check` workflow ([check.yml](../../../dev/.github/workflows/check.yml)) with a warning: the actions it uses target Node.js 20, which is deprecated, and are being forced onto a newer runtime. The workflow also pins `node-version: "20"` for installing the `backlog` CLI. Once Node.js 20 support is removed, CI could break or silently run on an untested runtime.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

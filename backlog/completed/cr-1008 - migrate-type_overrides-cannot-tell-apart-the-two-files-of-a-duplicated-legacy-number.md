@@ -19,7 +19,7 @@ ordinal: 4000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-`type_overrides` in the triage file is keyed by legacy issue number ([plcc_ng.py](../../migrate/plcc_ng.py), `_validate` and `convert`). When two legacy issues share a number (plcc-ng had three such pairs), an override meant for one file is also applied to the other, so the wrong type can be assigned silently.
+`type_overrides` in the triage file is keyed by legacy issue number ([plcc_ng.py](../../../dev/migrate/plcc_ng.py), `_validate` and `convert`). When two legacy issues share a number (plcc-ng had three such pairs), an override meant for one file is also applied to the other, so the wrong type can be assigned silently.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

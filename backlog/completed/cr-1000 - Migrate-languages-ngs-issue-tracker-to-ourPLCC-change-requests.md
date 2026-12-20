@@ -18,7 +18,7 @@ dependencies:
   - CR-1015
 references:
   - ../../../plcc-ng/dev-docs/specs/2026-10-08-199-central-tracker-design.md
-  - ../../dev-docs/specs/2026-10-11-languages-ng-migration-design.md
+  - ../../../dev/dev-docs/specs/2026-10-11-languages-ng-migration-design.md
 type: chore
 project: languages-ng
 ordinal: 5000

@@ -15,7 +15,7 @@ dependencies:
   - CR-1025
   - CR-1026
 references:
-  - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
 type: chore
 project: plcc-ng
 ordinal: 19000

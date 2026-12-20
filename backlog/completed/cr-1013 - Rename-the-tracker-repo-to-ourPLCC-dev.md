@@ -11,7 +11,7 @@ milestone: m-0
 dependencies:
   - CR-1012
 references:
-  - ../../dev-docs/specs/2026-10-10-org-developer-docs-design.md
+  - ../../../dev/dev-docs/specs/2026-10-10-org-developer-docs-design.md
 type: chore
 project: dev
 ordinal: 3000

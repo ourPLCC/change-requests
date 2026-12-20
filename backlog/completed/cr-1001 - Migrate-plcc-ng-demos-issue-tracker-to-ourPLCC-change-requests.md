@@ -12,7 +12,7 @@ dependencies:
   - CR-1016
 references:
   - ../../../plcc-ng/dev-docs/specs/2026-10-08-199-central-tracker-design.md
-  - ../../dev-docs/specs/2026-10-11-plcc-ng-demo-migration-design.md
+  - ../../../dev/dev-docs/specs/2026-10-11-plcc-ng-demo-migration-design.md
 type: chore
 project: plcc-ng-demo
 ordinal: 6000

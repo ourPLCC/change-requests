@@ -12,7 +12,7 @@ dependencies:
   - CR-1027
   - CR-1033
 references:
-  - ../../dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
+  - ../../../dev/dev-docs/specs/2026-10-13-devcontainer-permissions-design.md
 type: chore
 project: plcc-ng-devcontainer
 ordinal: 22000

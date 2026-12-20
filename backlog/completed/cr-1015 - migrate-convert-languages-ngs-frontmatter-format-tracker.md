@@ -11,7 +11,7 @@ milestone: m-0
 dependencies: []
 references:
   - ../../../plcc-ng/dev-docs/specs/2026-10-08-199-central-tracker-design.md
-  - ../../dev-docs/specs/2026-10-11-languages-ng-migration-design.md
+  - ../../../dev/dev-docs/specs/2026-10-11-languages-ng-migration-design.md
 type: chore
 project: dev
 ordinal: 4500

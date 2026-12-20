@@ -9,7 +9,7 @@ labels: []
 dependencies:
   - CR-1012
 references:
-  - ../../dev-docs/specs/2026-10-10-org-developer-docs-design.md
+  - ../../../dev/dev-docs/specs/2026-10-10-org-developer-docs-design.md
 type: docs
 project: dev
 ordinal: 2000
