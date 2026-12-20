@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 22:08'
+updated_date: '2026-12-20 23:12'
 labels: []
 dependencies:
   - CR-1021
@@ -118,4 +118,6 @@ Correction to the note above: the fix is in plcc-ng-devcontainer (CR-1030), not 
 Host migration (dev CONTRIBUTING, Moving from the host clone), 2026-12-20, maintainer's macOS host: host dev clone checked clean (no unpushed commits or stashes; its 3 worktree branches on GitHub; worktrees clean), its 2 plans saved to /workspaces/dev/.plans/, clone moved to the Trash. Git Credential Manager installed via brew cask and signed in through the browser (~/.gitconfig clears the system osxkeychain helper; git push --dry-run to plcc-ng succeeded). plcc-ng-demo and plcc-devcontainer remotes switched from SSH to HTTPS; the other host clones already used HTTPS. id_rsa removed from the host agent (ssh-add -l: no identities); SSH from the host still reaches GitHub from the key file; no shell startup file or Gitpod ssh config re-adds it. After a window reload, plcc-ng's container had no vscode-ssh-auth socket and no SSH_AUTH_SOCK. This closes the SSH-socket gap noted earlier for this host. Still open: ssh-add -l on the host after the next login, to confirm nothing at login reloads the key.
 
 Host migration, follow-up: after a reboot, ssh-add -l on the host still says no identities; nothing at login reloads the key. The host migration is complete on the maintainer's macOS host.
+
+Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitconfig copying item: containers inherit the host's global core.excludesFile (here /Users/stoney/.config/git/gitignore, from the copied ~/.gitconfig), a path that does not exist in the container. So files the host's global gitignore hides show as untracked in every container; in plcc-ng-devcontainer's, .cc-history/ appeared and gh pr create warned of an uncommitted change. Harmless, but it invites committing them by accident.
 <!-- SECTION:NOTES:END -->
