@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 16:26'
+updated_date: '2026-12-20 21:56'
 labels: []
 dependencies:
   - CR-1021
@@ -114,4 +114,6 @@ Correction to the note above: the fix is in plcc-ng-devcontainer (CR-1030), not 
 2026-12-19: ported plcc-ng-devcontainer's 06f99741 (CR-1030): a failed backlog install in postCreateCommand now warns and goes on, and CONTRIBUTING says to rerun just bin/install/backlog.bash. Commit on cr-1027-push-from-devcontainer, unpushed; exercised only by a rebuilt container.
 
 2026-12-20: plcc-ng's rebuilt container (PR #338 merged), on the first Claude session resumed in it: a /tmp/vscode-ssh-auth-*.sock socket existed although postAttachCommand removes it, most likely recreated by VS Code on reattach (the residual risk B2 recorded). The maintainer's host agent still held a GitHub key (host remotes are SSH until the host migration), so the container could reach a push-capable key. Check during the full Verification checklist, and finish the host migration (GCM, HTTPS remotes, key out of the agent) before relying on the container's limits.
+
+Host migration (dev CONTRIBUTING, Moving from the host clone), 2026-12-20, maintainer's macOS host: host dev clone checked clean (no unpushed commits or stashes; its 3 worktree branches on GitHub; worktrees clean), its 2 plans saved to /workspaces/dev/.plans/, clone moved to the Trash. Git Credential Manager installed via brew cask and signed in through the browser (~/.gitconfig clears the system osxkeychain helper; git push --dry-run to plcc-ng succeeded). plcc-ng-demo and plcc-devcontainer remotes switched from SSH to HTTPS; the other host clones already used HTTPS. id_rsa removed from the host agent (ssh-add -l: no identities); SSH from the host still reaches GitHub from the key file; no shell startup file or Gitpod ssh config re-adds it. After a window reload, plcc-ng's container had no vscode-ssh-auth socket and no SSH_AUTH_SOCK. This closes the SSH-socket gap noted earlier for this host. Still open: ssh-add -l on the host after the next login, to confirm nothing at login reloads the key.
 <!-- SECTION:NOTES:END -->
