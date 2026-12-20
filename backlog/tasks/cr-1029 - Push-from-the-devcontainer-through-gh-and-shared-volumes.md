@@ -1,11 +1,11 @@
 ---
 id: CR-1029
 title: Push from the devcontainer through gh and shared volumes
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 23:11'
+updated_date: '2026-12-20 23:19'
 labels: []
 dependencies:
   - CR-1027
@@ -26,11 +26,11 @@ Nobody can push from inside plcc-ng-demo's devcontainer, so every push happens o
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Rulesets: main requires a pull request and blocks force-push and deletion; all tags block every push
-- [ ] #2 The devcontainer applies the spec's 'How the credential reaches the container' and 'Where the shared clones live', as plcc-ng's does
-- [ ] #3 bin/install/shared-clones.bash clones dev and change-requests idempotently under flock
-- [ ] #4 .claude/settings.json denies the commands the spec lists
-- [ ] #5 .gitattributes starts with * text=auto eol=lf
-- [ ] #6 CONTRIBUTING.md describes the volumes in place of the ../dev clone
+- [x] #2 The devcontainer applies the spec's 'How the credential reaches the container' and 'Where the shared clones live', as plcc-ng's does
+- [x] #3 bin/install/shared-clones.bash clones dev and change-requests idempotently under flock
+- [x] #4 .claude/settings.json denies the commands the spec lists
+- [x] #5 .gitattributes starts with * text=auto eol=lf
+- [x] #6 CONTRIBUTING.md describes the volumes in place of the ../dev clone
 - [x] #7 In a rebuilt local container, a smoke test passes: push a branch and open a PR with gh, list CRs with backlog task list, push a tracker change with bin/push.bash, and see a direct push to main rejected. The full Verification checklist runs only for plcc-ng, in CR-1027, since this repo's devcontainer changes copy plcc-ng's.
 <!-- AC:END -->
 
@@ -59,3 +59,13 @@ For triage at close: (1) languages-ng (CR-1028) has the same bats.bash-first pos
 
 2026-12-20: smoke test (AC 7) in the rebuilt plcc-ng-demo container. backlog task list listed CRs from /workspaces/change-requests (cutover step 7). gh: pushed branch cr-1029-smoke-test and opened draft PR #10, then closed it unmerged and deleted the branch. Direct push to main (fast-forward, --no-verify) rejected with GH013: pull request required; main unchanged at 7250708. This note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed plcc-ng-demo's devcontainer to push through gh and the shared volumes, copying plcc-ng's CR-1027 setup (PR #9, 7250708). It sets gh as the only GitHub credential helper, rewrites SSH remotes to HTTPS, hides and removes the forwarded SSH socket, mounts the shared volumes, and grants Codespaces write access to dev and change-requests. bin/install/shared-clones.bash and backlog.bash are byte-identical to plcc-ng's; the deny rules match the spec; .gitattributes is new and starts with * text=auto eol=lf; and CONTRIBUTING describes the volumes. The repo had no tests. This CR added bin/install/bats.bash, bin/test.bash and bin/tests/ (23 tests). A failed bats, clone or backlog install now warns, and the container still starts. Criterion #1 (rulesets) was met by CR-1031.
+
+Verified 2026-12-20: criteria #2-#6 against main 7250708. Smoke test in the rebuilt container: it listed CRs, opened draft PR #10 with gh (closed unmerged), saw a direct push to main rejected (pull request required), and pushed its own note with bin/push.bash.
+
+Triage: the bats fix was copied to languages-ng (CR-1028). The org-guide anchor was settled by dev PR #15. The lock-test loop and the stalled fetch became CR-1038, porting CR-1036. A clone killed mid-checkout was dropped. No CI here was dropped: the tested scripts are byte-identical to plcc-ng's, whose CI runs the same tests, and CR-1038 keeps them identical.
+<!-- SECTION:FINAL_SUMMARY:END -->
