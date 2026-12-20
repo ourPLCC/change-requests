@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-12-20 16:25'
+updated_date: '2026-12-20 22:15'
 labels: []
 dependencies: []
 references:
@@ -25,12 +25,12 @@ Containers are getting push access, and tracker changes are pushed straight to d
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 A spec in dev-docs/specs/ defines the split: what moves, how backlog/ history moves, how CR references whose relative depth changes are rewritten, and which old links break when the change-requests name stops redirecting to dev
-- [ ] #2 ourPLCC/change-requests holds backlog/ with its history, a README, and a .gitattributes, and no hooks, scripts, workflows, or agent instructions; every relative reference that pointed into dev resolves
-- [ ] #3 dev no longer holds backlog/; bin/check.py requires --root, the hooks check the repo that runs them, and dev's CI checks change-requests on every push and pull request
-- [ ] #4 Rulesets: dev's main requires a pull request and blocks force-push and deletion; change-requests' main blocks force-push and deletion; all tags are blocked in both
-- [ ] #5 change-requests' README says it holds work we committed to, while GitHub Issues hold conversations
-- [ ] #6 The cutover follows the spec's sequence, and the tracker is unavailable only between the freeze and the first rebuilt devcontainer listing CRs from change-requests
-- [ ] #7 Every workflow in dev declares an explicit, minimal permissions block
+- [x] #2 ourPLCC/change-requests holds backlog/ with its history, a README, and a .gitattributes, and no hooks, scripts, workflows, or agent instructions; every relative reference that pointed into dev resolves
+- [x] #3 dev no longer holds backlog/; bin/check.py requires --root, the hooks check the repo that runs them, and dev's CI checks change-requests on every push and pull request
+- [x] #4 Rulesets: dev's main requires a pull request and blocks force-push and deletion; change-requests' main blocks force-push and deletion; all tags are blocked in both
+- [x] #5 change-requests' README says it holds work we committed to, while GitHub Issues hold conversations
+- [x] #6 The cutover follows the spec's sequence, and the tracker is unavailable only between the freeze and the first rebuilt devcontainer listing CRs from change-requests
+- [x] #7 Every workflow in dev declares an explicit, minimal permissions block
 <!-- AC:END -->
 
 ## Implementation Notes
