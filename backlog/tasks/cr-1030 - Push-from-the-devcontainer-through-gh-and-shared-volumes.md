@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 17:58'
+updated_date: '2026-12-20 23:11'
 labels: []
 dependencies:
   - CR-1026
@@ -55,4 +55,6 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 2026-12-19: PR #22 converted to draft by the maintainer; no review comments yet. Parked until the cutover.
 
 2026-12-19: PR #22's CI passed (changes, test-feature, both builds skipped their image steps, ci-gate success). Copilot's review check has no conclusion and no comments yet.
+
+2026-12-20: smoke test (AC 6) in the rebuilt plcc-ng-devcontainer container. backlog task list listed CRs from /workspaces/change-requests (cutover step 7). gh: pushed branch cr-1030-smoke-test and opened draft PR #23, then closed it unmerged and deleted the branch. Direct push to main (fast-forward, --no-verify) rejected with GH013: pull request required and status check ci-gate expected; main unchanged at 1e1be18, no new release (latest v2.0.5). This note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
