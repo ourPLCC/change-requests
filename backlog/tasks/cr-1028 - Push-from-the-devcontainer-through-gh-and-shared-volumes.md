@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 23:06'
+updated_date: '2026-12-20 23:11'
 labels: []
 dependencies:
   - CR-1024
@@ -30,7 +30,7 @@ Nobody can push from inside languages-ng's devcontainer, so every push happens o
 - [ ] #3 .claude/settings.json denies the commands the spec lists
 - [ ] #4 .gitattributes starts with * text=auto eol=lf
 - [ ] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone
-- [ ] #6 In a rebuilt local container, a smoke test passes: push a branch and open a PR with gh, list CRs with backlog task list, push a tracker change with bin/push.bash, and see a direct push to main rejected. The full Verification checklist runs only for plcc-ng, in CR-1027, since this repo's devcontainer changes copy plcc-ng's.
+- [x] #6 In a rebuilt local container, a smoke test passes: push a branch and open a PR with gh, list CRs with backlog task list, push a tracker change with bin/push.bash, and see a direct push to main rejected. The full Verification checklist runs only for plcc-ng, in CR-1027, since this repo's devcontainer changes copy plcc-ng's.
 <!-- AC:END -->
 
 ## Implementation Notes
