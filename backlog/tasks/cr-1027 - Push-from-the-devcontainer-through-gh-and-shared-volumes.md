@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 23:15'
+updated_date: '2026-12-20 16:26'
 labels: []
 dependencies:
   - CR-1021
@@ -112,4 +112,6 @@ Correction to the note above: in plcc-ng the lock test is in tests/bats/commands
 Correction to the note above: the fix is in plcc-ng-devcontainer (CR-1030), not 'plcc-devcontainer'.
 
 2026-12-19: ported plcc-ng-devcontainer's 06f99741 (CR-1030): a failed backlog install in postCreateCommand now warns and goes on, and CONTRIBUTING says to rerun just bin/install/backlog.bash. Commit on cr-1027-push-from-devcontainer, unpushed; exercised only by a rebuilt container.
+
+2026-12-20: plcc-ng's rebuilt container (PR #338 merged), on the first Claude session resumed in it: a /tmp/vscode-ssh-auth-*.sock socket existed although postAttachCommand removes it, most likely recreated by VS Code on reattach (the residual risk B2 recorded). The maintainer's host agent still held a GitHub key (host remotes are SSH until the host migration), so the container could reach a push-capable key. Check during the full Verification checklist, and finish the host migration (GCM, HTTPS remotes, key out of the agent) before relying on the container's limits.
 <!-- SECTION:NOTES:END -->
