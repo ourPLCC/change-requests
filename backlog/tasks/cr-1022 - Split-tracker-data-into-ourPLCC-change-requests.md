@@ -1,11 +1,11 @@
 ---
 id: CR-1022
 title: Split tracker data into ourPLCC/change-requests
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-12-20 22:18'
+updated_date: '2026-12-20 22:20'
 labels: []
 dependencies: []
 references:
@@ -60,3 +60,13 @@ Discovered, for triage at close: dev clones made before the split may still set 
 
 2026-12-20: split spec's Verification list done. Criteria 2-7 checked against the live state: change-requests' tree is exactly backlog/, README.md, .gitattributes; split_links --check finds 0 references left to rewrite, and all 8 distinct ../../../dev/ targets exist on dev main 2443d3d; check.py without --root exits 2; hooks pass --root $(git rev-parse --show-toplevel); check.yml runs on push and pull_request against change-requests with permissions contents: read; rulesets active with no bypass actors. Rejected-push tests, run by the maintainer from plcc-ng's container with their fine-grained token and --no-verify so GitHub, not a hook, decided: (a) fast-forward push to dev main rejected, GH013 'Changes must be made through a pull request'; (b) force-push of change-requests main back one commit rejected, GH013 'Cannot force-push to this branch'; (c, d) pushing tag ruleset-test to each repo rejected (change-requests: GH013 'Cannot create ref due to creations being restricted'; dev's message scrolled off, but ls-remote shows no tag in either repo). Afterwards dev main still 2443d3d, change-requests main still bd459cc. bin/push.bash pushing a tracker change from a rebuilt container was verified earlier (af0523b and since).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Moved the tracker data out of dev into ourPLCC/change-requests. dev holds what every container loads or runs, so it now takes changes only through pull requests, while tracker changes still push directly. change-requests was filled by git filter-repo --path backlog/, which kept 325 commits with the backlog tree unchanged byte for byte (91965b0f). On top came a link rewrite (1467a61) and a README and .gitattributes (421f4c8), and the repo holds nothing else. In dev (PR #13, 9e62cb2): backlog/ is gone, bin/check.py requires --root, the hooks check the repo that runs them, and CI checks change-requests on every push and pull request, with contents: read. Rulesets, none with bypass actors: dev 30053606 (main needs a pull request; no force-push or deletion) and 30053635 (tags); change-requests 30051913 (main: no force-push or deletion) and 30051957 (tags). The cutover on 2026-12-20 followed the spec's sequence, and the tracker was unavailable only from the freeze until the rebuilt plcc-ng-demo container listed CRs.
+
+Verified by the split spec's verification list on 2026-12-20: the tree holds only the expected files, and check.py and backlog doctor pass; every reference into dev resolves (split_links --check finds 0 left to rewrite; all 8 targets exist); dev's CI passed on main, and check.py without --root exits 2; from a container with the maintainer's token, GitHub rejected a direct push to dev's main, a force-push to change-requests' main, and a tag push to each repo; bin/push.bash pushed tracker changes from a rebuilt container.
+
+Triage: the core.hooksPath item was dropped. Only the maintainer had a pre-split dev clone, and it has been deleted. The org guide's migration says not to commit in such a clone, and the hook's error names the fix. Items found during the work were settled in it: verify.py uses dev's check.py (4cecc0a); PR #13's CI re-ran against the real change-requests; split_links ran against a dev main that had PR 1; a search for short references found none left.
+<!-- SECTION:FINAL_SUMMARY:END -->
