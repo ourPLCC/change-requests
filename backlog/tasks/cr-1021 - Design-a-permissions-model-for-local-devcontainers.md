@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-12 18:38'
-updated_date: '2026-10-13 17:32'
+updated_date: '2026-12-20 16:26'
 labels: []
 dependencies:
   - CR-1022
@@ -45,4 +45,6 @@ From CR-1022's spec (2026-10-13-change-requests-split-design.md): step 1 of Roll
 Spec amendments and the implementation are both PR'd in dev: cr-1021-reconcile-permissions-spec (against main) and cr-1021-push-from-container (draft, based on cr-1022-check-change-requests; merges in cutover step 6, after the spec PR). Deferred minors from the final review, to triage at close: (1) tracker.md Setup: 'It sets BACKLOG_CWD' has an unclear subject; (2) CONTRIBUTING's token steps could say GitHub adds Metadata read automatically; (3) a command inside push.bash exiting 75 would be reported as a lock timeout. For CR-1027: shared-clones.bash must take the lock as flock -o -w 120 /workspaces/dev, as push.bash does, and the open check that the lock blocks across containers is still open.
 
 Spec amendments merged as dev PR #14 (4f96a92); AC #1 and #2 hold on main. The implementation is dev PR #15 (cr-1021-push-from-container -> main). It also carries the split's three unmerged commits from cr-1022-check-change-requests, so it merges only in the split's cutover step 6, after the split's PR (step 4); keep it a draft until then. AC #3-#7 are checked at close, after #15 merges.
+
+2026-12-20: dev PR #15 merged in cutover step 6 as 2443d3d, after merging main (65bc87d); CI green on the PR and on main. AC #3-#7 are ready to check at close.
 <!-- SECTION:NOTES:END -->
