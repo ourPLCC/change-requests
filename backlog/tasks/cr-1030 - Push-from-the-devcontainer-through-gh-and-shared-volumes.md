@@ -1,11 +1,11 @@
 ---
 id: CR-1030
 title: Push from the devcontainer through gh and shared volumes
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 23:11'
+updated_date: '2026-12-20 23:21'
 labels: []
 dependencies:
   - CR-1026
@@ -26,13 +26,13 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The devcontainer applies the spec's 'How the credential reaches the container' and 'Where the shared clones live', as plcc-ng's does
-- [ ] #2 bin/install/shared-clones.bash clones dev and change-requests idempotently under flock
-- [ ] #3 .claude/settings.json denies the commands the spec lists
-- [ ] #4 .gitattributes starts with * text=auto eol=lf
-- [ ] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone
+- [x] #1 The devcontainer applies the spec's 'How the credential reaches the container' and 'Where the shared clones live', as plcc-ng's does
+- [x] #2 bin/install/shared-clones.bash clones dev and change-requests idempotently under flock
+- [x] #3 .claude/settings.json denies the commands the spec lists
+- [x] #4 .gitattributes starts with * text=auto eol=lf
+- [x] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone
 - [x] #6 In a rebuilt local container, a smoke test passes: push a branch and open a PR with gh, list CRs with backlog task list, push a tracker change with bin/push.bash, and see a direct push to main rejected. The full Verification checklist runs only for plcc-ng, in CR-1027, since this repo's devcontainer changes copy plcc-ng's.
-- [ ] #7 In a Codespace on this repo, a workflow pushed on a branch cannot push to the published ghcr packages (devcontainers/plcc-ng, devcontainers/plcc-ng-full, features/plcc-ng); if GitHub offers no way to stop it, CONTRIBUTING.md tells contributors not to run agents in a Codespace on this repo, and says why
+- [x] #7 In a Codespace on this repo, a workflow pushed on a branch cannot push to the published ghcr packages (devcontainers/plcc-ng, devcontainers/plcc-ng-full, features/plcc-ng); if GitHub offers no way to stop it, CONTRIBUTING.md tells contributors not to run agents in a Codespace on this repo, and says why
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -58,3 +58,13 @@ Nobody can push from inside plcc-ng-devcontainer's devcontainer, so every push h
 
 2026-12-20: smoke test (AC 6) in the rebuilt plcc-ng-devcontainer container. backlog task list listed CRs from /workspaces/change-requests (cutover step 7). gh: pushed branch cr-1030-smoke-test and opened draft PR #23, then closed it unmerged and deleted the branch. Direct push to main (fast-forward, --no-verify) rejected with GH013: pull request required and status check ci-gate expected; main unchanged at 1e1be18, no new release (latest v2.0.5). This note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed plcc-ng-devcontainer's devcontainer to push through gh and the shared volumes, copying plcc-ng's CR-1027 setup (PR #22, 1e1be18). It sets gh as the only GitHub credential helper, rewrites SSH remotes to HTTPS, hides and removes the forwarded SSH socket, mounts the shared volumes, and grants Codespaces write access to dev and change-requests. bin/install/shared-clones.bash and backlog.bash are byte-identical to plcc-ng's; the deny rules match the spec; .gitattributes starts with * text=auto eol=lf; and CONTRIBUTING describes the volumes. The repo had no tests of bin/. This CR added bats.bash, bin/test.bash and bin/tests/ (23 tests). A failed bats, clone, backlog or devcontainer CLI install now warns, and the container still starts. For #7, no GitHub setting stops a workflow pushed from a Codespace from publishing: releases need the repo's Actions token with packages: write, since App tokens can't write to org packages and fine-grained tokens have no packages permission. So CONTRIBUTING tells contributors not to run agents in a Codespace on this repo, and why.
+
+Verified 2026-12-20: criteria #1-#5 and #7 against main 1e1be18. Smoke test in the rebuilt container: it listed CRs, opened draft PR #23 with gh (closed unmerged), saw a direct push to main rejected (pull request and ci-gate required; no new release), and pushed its own note with bin/push.bash.
+
+Triage: the lock-test loop and the stalled fetch became CR-1039, porting CR-1036. A clone killed mid-checkout was dropped. No CI for bin/tests was dropped: the scripts are byte-identical to plcc-ng's, whose CI runs the same tests. The org-guide anchor was settled by dev PR #15. The ci.yml PR-build question was settled by CR-1033. CR-1027's question about removing the packages' Actions write access is answered by #7: releases need it.
+<!-- SECTION:FINAL_SUMMARY:END -->
