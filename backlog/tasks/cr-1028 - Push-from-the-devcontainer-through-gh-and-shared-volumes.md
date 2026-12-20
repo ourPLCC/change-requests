@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-19 23:49'
+updated_date: '2026-12-20 23:06'
 labels: []
 dependencies:
   - CR-1024
@@ -57,4 +57,6 @@ Copilot review on the PR found two defects in the devcontainer setup copied from
 2026-12-19: pushed 9acec65 and eb8ef0a (from the host); origin/cr-1028-push-from-devcontainer is at eb8ef0a.
 
 2026-12-19: re-diffed against plcc-ng PR #338 (still open, head 7ba33555). backlog.bash and shared-clones.bash byte-identical; tests differ only in this repo's harness (bats-tmpdir, BATS_TEST_DIRNAME); settings.json, lock-file and .gitattributes changes match; devcontainer.json and CONTRIBUTING differ only in repo-specific values (image, features, paths, claude volume, plcc-ng's ghcup/pdm, this repo's bats step). Nothing to port. Re-check if #338 changes again before the cutover.
+
+2026-12-20: smoke test (AC 6) in the rebuilt languages-ng container. backlog task list listed CRs from /workspaces/change-requests (cutover step 7). gh: pushed branch cr-1028-smoke-test and opened draft PR #28, then closed it unmerged and deleted the branch. Direct push to main (fast-forward, --no-verify) rejected with GH013: pull request required and status check Test Languages expected; main unchanged at ac67ebf. This note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
