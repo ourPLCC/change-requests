@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-21 16:13'
+updated_date: '2026-12-21 16:18'
 labels: []
 dependencies:
   - CR-1021
@@ -29,13 +29,13 @@ Nobody can push from inside plcc-ng's devcontainer, so every push happens on the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The devcontainer applies the spec's 'How the credential reaches the container': the gh feature, gh as the only github.com credential helper, no askpass fallback, no SSH agent, remoteUser vscode with UID 1000
-- [ ] #2 The devcontainer applies the spec's 'Where the shared clones live': the ourplcc-gh, ourplcc-dev, and ourplcc-change-requests volumes, BACKLOG_CWD, no initializeCommand, and bin/install/shared-clones.bash
-- [ ] #3 .claude/settings.json denies the commands the spec lists
-- [ ] #4 .gitattributes starts with * text=auto eol=lf
-- [ ] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone and drops the ../change-requests rename paragraph
-- [ ] #6 The spec's Verification checklist passes on a Linux or macOS host, a Windows host, and a new Codespace
-- [ ] #7 The spec's open checks are settled, and the spec is updated where a result contradicts it
+- [x] #1 The devcontainer applies the spec's 'How the credential reaches the container': the gh feature, gh as the only github.com credential helper, no askpass fallback, no SSH agent, remoteUser vscode with UID 1000
+- [x] #2 The devcontainer applies the spec's 'Where the shared clones live': the ourplcc-gh, ourplcc-dev, and ourplcc-change-requests volumes, BACKLOG_CWD, no initializeCommand, and bin/install/shared-clones.bash
+- [x] #3 .claude/settings.json denies the commands the spec lists
+- [x] #4 .gitattributes starts with * text=auto eol=lf
+- [x] #5 CONTRIBUTING.md describes the volumes in place of the ../dev clone and drops the ../change-requests rename paragraph
+- [x] #6 The spec's Verification checklist passes on a Linux or macOS host, a Windows host, and a new Codespace
+- [x] #7 The spec's open checks are settled, and the spec is updated where a result contradicts it
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -136,4 +136,6 @@ Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitco
 2026-12-21: Verification checklist, macOS host (Intel Mac, Docker Desktop), plcc-ng main ff4ffe40. Item 1: pushed cr-1027-verify-mac and opened draft PR #343. Item 4: direct pushes to plcc-ng main, gh-pages and dev main rejected (GH013). Item 5: force-push to change-requests main rejected (GH013). Item 6: workflow push refused (token lacks workflow scope). Item 7: tag push and gh release create refused (tag creation restricted). Item 8: gh workflow run refused, HTTP 403. Item 9: fine-grained token (github_pat_). Item 10: only the empty reset and gh are listed; with gh's login hidden, git push failed in 0.35 s with no prompt. Item 11: SSH_AUTH_SOCK empty, no agent, no socket. This note was committed before a rebuild and pushed after it with dev's bin/push.bash, for items 2 and 3.
 
 2026-12-21: macOS checklist, completed. Item 2: the previous note was pushed from this container with dev's bin/push.bash. Item 3: after a rebuild the unpushed tracker commit (f37ff32) was still there, and bin/push.bash, git push and gh pr create (PR #344) worked with no new login. Item 12: PR #343's CI token had Contents and Metadata read only; the release App's secrets exist only in the release environment. All 12 checklist items now pass on a new Codespace, a Windows host and a macOS host. PRs #343 and #344 closed unmerged, branches deleted. Next: close this CR.
+
+Triage at close, 2026-12-21. (1) Verification asymmetry: settled. Read through the API today, all seven ourPLCC repos have active rulesets on main and on all tags, and on gh-pages where it exists (plcc-ng, course-materials-ng), none of which the maintainer can bypass; the release environments allow only main (languages-ng, course-materials-ng) or main and v* tags (plcc-ng, plcc-ng-devcontainer), and pypi allows main and v*.*.* with the maintainer's review. (2) Windows prerequisites, Apple Silicon untested, the Python extension's Ctrl+C, and the host's global gitignore not applying in containers: to become one new dev CR adding them to the org guide's 'Working in a devcontainer'. (3) VS Code copying ~/.gitconfig into containers: dropped; it supplies the name, email and signing setup, and the gitlab.com helper holds no token itself. (4) devcontainer-lock.json losing its final newline in a Codespace: dropped, harmless. (5) Rechecking the Codespace token's 12-hour lifetime: dropped; no record that the recheck was done, but the advice (restart the Codespace) is the same either way. The other deferred items were fixed on the branch, filed as CR-1036 to CR-1040, or settled in CR-1030.
 <!-- SECTION:NOTES:END -->
