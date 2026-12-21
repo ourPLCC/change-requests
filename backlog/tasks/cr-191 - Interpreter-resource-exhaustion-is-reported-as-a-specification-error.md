@@ -1,9 +1,11 @@
 ---
 id: CR-191
-title: 'Interpreter resource exhaustion is reported as a specification error'
-status: To Do
-assignee: []
+title: Interpreter resource exhaustion is reported as a specification error
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-08-15'
+updated_date: '2026-12-21 23:22'
 labels: []
 dependencies: []
 type: fix
