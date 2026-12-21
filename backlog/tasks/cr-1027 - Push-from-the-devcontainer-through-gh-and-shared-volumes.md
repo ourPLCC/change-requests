@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-20 23:12'
+updated_date: '2026-12-21 12:40'
 labels: []
 dependencies:
   - CR-1021
@@ -120,4 +120,6 @@ Host migration (dev CONTRIBUTING, Moving from the host clone), 2026-12-20, maint
 Host migration, follow-up: after a reboot, ssh-add -l on the host still says no identities; nothing at login reloads the key. The host migration is complete on the maintainer's macOS host.
 
 Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitconfig copying item: containers inherit the host's global core.excludesFile (here /Users/stoney/.config/git/gitignore, from the copied ~/.gitconfig), a path that does not exist in the container. So files the host's global gitignore hides show as untracked in every container; in plcc-ng-devcontainer's, .cc-history/ appeared and gh pr create warned of an uncommitted change. Harmless, but it invites committing them by accident.
+
+2026-12-21: Verification checklist, new Codespace on plcc-ng main ff4ffe40. The Codespace token has write access to dev and change-requests (push --dry-run accepted by both), which settles the change-requests grant left open at B5. Item 1 passes: pushed branch cr-1027-verify-codespace and opened draft PR #339 with gh. Item 9 passes: gh auth status shows the Codespace's GITHUB_TOKEN (ghu_). Item 2: this note was pushed from the Codespace with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
