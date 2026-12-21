@@ -1,9 +1,11 @@
 ---
 id: CR-1020
 title: Class diagram shows list fields as their element type
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-10-12 17:53'
+updated_date: '2026-12-21 21:34'
 labels: []
 dependencies: []
 type: fix
