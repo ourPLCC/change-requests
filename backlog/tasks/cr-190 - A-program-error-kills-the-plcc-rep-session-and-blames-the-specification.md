@@ -5,9 +5,11 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-15'
-updated_date: '2026-12-21 23:22'
+updated_date: '2026-12-21 23:40'
 labels: []
 dependencies: []
+references:
+  - ../../../plcc-ng/dev-docs/specs/2026-12-21-rep-runtime-errors-design.md
 type: fix
 project: plcc-ng
 ---
@@ -168,3 +170,14 @@ want the same remedy.
 
 Migrated from plcc-ng #190.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 On all four targets (Python, Java, JavaScript, Haskell), an exception other than LanguageError raised by the entry point produces a runtime_error record, and the interpreter goes on reading input
+- [ ] #2 plcc-rep prints a runtime_error on stdout as 'Runtime error: <type>: <message>', continues with the next input, and exits 0; the reproduction in this CR prints 1, the runtime error, then 2
+- [ ] #3 An input the interpreter cannot load, or an entry point that returns a non-string, still produces specification_error and ends the session with exit status 1
+- [ ] #4 On Haskell, an exception anywhere in the returned string is caught as a runtime_error rather than killing the interpreter, and its type and message are not the same text
+- [ ] #5 The text plcc-rep prints for each interpreter record comes from a function that neither prints nor exits and can be imported from outside plcc.cmd
+- [ ] #6 plcc-rep.md, semantic.md, the four language pages, and the extension guide's _run() protocol describe runtime errors as the spec says
+- [ ] #7 The release notes say that such an input used to make plcc-rep exit 1 and now exits 0
+<!-- AC:END -->
