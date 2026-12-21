@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-21 22:00'
-updated_date: '2026-12-21 22:05'
+updated_date: '2026-12-21 22:06'
 labels: []
 dependencies: []
 type: docs
@@ -21,8 +21,14 @@ dev-docs/release-sop.md misled the 2.0.5 release. Its recovery table says that w
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The recovery for a failed Semantic release stage distinguishes 'release commit not on main' (re-run failed jobs) from 'release commit on main, no tag' (start a fresh Release run from main with tag empty, never re-run), and says how to tell them apart
+- [ ] #1 The recovery for a failed Semantic release stage is a fresh normal Release run from main (tag empty), never Re-run failed jobs; it says why, and how to tell whether the release commit already reached main
 - [ ] #2 The SOP no longer claims a fresh run finds no releasable commits once the release commit is pushed
 - [ ] #3 The pypi environment reference and the 'Cutting a release' steps say the publish job waits for the maintainer's approval, and how to give it
 - [ ] #4 The version-bump section matches pyproject.toml's major_on_zero = true and a post-1.0 project
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-21: AC 1 reworded while drafting. It asked the SOP to tell 'release commit not on main' (re-run failed jobs) from 'release commit on main, no tag' (fresh run). A fresh run from main is right in both cases, and a re-run is also unsafe once main moves past the run's commit for any reason, so the SOP gives one rule: always a fresh run. It still says how to tell the cases apart, since the reader will ask. The fresh-run behavior was checked with python-semantic-release 9.21.2 against c5da3d52 with pushing disabled, and then by the real 2.0.5 recovery run (50908634934).
+<!-- SECTION:NOTES:END -->
