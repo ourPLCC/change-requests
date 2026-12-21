@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-10-14 22:45'
+updated_date: '2026-12-21 13:16'
 labels: []
 dependencies: []
 references:
@@ -52,4 +52,6 @@ Triage (2026-10-13): the check.yml gap is folded into CR-1022 as a new AC. The p
 AC 7 evidence: ourPLCC/plcc-devcontainer is archived (public API, 2026-10-13).
 
 Side effect (2026-10-14): restricting classic tokens (AC 1) stopped Alain Kägi pushing to course-materials-ng, which he does with a personal token. Fixed by approving his fine-grained token 21150509 (owner alainkaegi; course-materials-ng only; Contents read/write). Contributors who push with classic tokens need a fine-grained token approved, or browser sign-in through gh or Git Credential Manager.
+
+2026-12-21: correction to the AC 3 evidence. The pypi environment had no required reviewer and allowed admin bypass, although the 2026-10-13 note says otherwise; only the branch and tag limits were in place. Found during CR-1027's checklist. No pypi deployment happened in between (last: 2.0.4, 2026-09-16). The maintainer set StoneyJackson as required reviewer, self-review allowed, admin bypass off; confirmed through the API. AC 6's release run should also show the approval prompt.
 <!-- SECTION:NOTES:END -->
