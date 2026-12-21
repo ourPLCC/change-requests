@@ -5,10 +5,10 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-21 15:47'
-updated_date: '2026-12-21 16:39'
+updated_date: '2026-12-21 16:46'
 labels: []
 dependencies: []
-type: fix
+type: chore
 project: plcc-ng
 ordinal: 32000
 ---
