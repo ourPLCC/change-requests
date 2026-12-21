@@ -1,11 +1,11 @@
 ---
 id: CR-1023
 title: Apply GitHub-side protections for container push access
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-12-21 22:00'
+updated_date: '2026-12-21 22:02'
 labels: []
 dependencies: []
 references:
@@ -28,7 +28,7 @@ Devcontainers are getting push access through a fine-grained token that any agen
 - [x] #3 The release App's secrets live in a release environment limited to main and v* tags; the pypi environment is limited to main and v* tags and requires the maintainer's approval
 - [x] #4 docs.yml pushes gh-pages with the release App's token instead of GITHUB_TOKEN
 - [x] #5 Every workflow declares an explicit, minimal permissions block
-- [ ] #6 A release run after the change publishes to PyPI and deploys docs
+- [x] #6 A release run after the change publishes to PyPI and deploys docs
 - [x] #7 plcc-devcontainer is archived, so the release App key in its secrets can no longer run in a workflow
 <!-- AC:END -->
 
@@ -56,4 +56,12 @@ Side effect (2026-10-14): restricting classic tokens (AC 1) stopped Alain Kägi 
 2026-12-21: correction to the AC 3 evidence. The pypi environment had no required reviewer and allowed admin bypass, although the 2026-10-13 note says otherwise; only the branch and tag limits were in place. Found during CR-1027's checklist. No pypi deployment happened in between (last: 2.0.4, 2026-09-16). The maintainer set StoneyJackson as required reviewer, self-review allowed, admin bypass off; confirmed through the API. AC 6's release run should also show the approval prompt.
 
 2026-12-21: correction to the AC 2 evidence. The 'All tags' ruleset (25020571) had no bypass actors, so the 2.0.5 release run (50907254639, after CR-1020's merge) pushed its changelog commit c5da3d52 to main and was then refused the v2.0.5 tag (GH013, creations restricted). The maintainer added the ourPLCC Release Bot to its bypass list (Always allow); confirmed through the API. A fresh dispatched Release run (50908634934) tagged c5da3d52 as v2.0.5, waited for the pypi approval, published to PyPI, and created the GitHub Release. A Re-run of the failed run was avoided: it would have made a second release commit that main rejects as non-fast-forward. Remaining for AC 6: the docs deploy and bin/release/verify.bash v2.0.5. Seen in passing: plcc-ng-demo's 'tags' ruleset has no bypass actors either; it has no workflows and no tags, so nothing is blocked today.
+
+2026-12-21: AC 6 evidence. Release run 50908634934 published 2.0.5 to PyPI after the maintainer approved the pypi deployment, and created the GitHub Release; Docs run 50909261110 deployed 2.0 as latest. bin/release/verify.bash v2.0.5 passed every check, including install from PyPI and the smoke test. Triage at close: the plcc-ng-demo tag-ruleset note is dropped (no workflows, no tags).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Applied the GitHub-side protections for container push access to plcc-ng and the org: fine-grained tokens need approval and expire within 90 days, classic tokens are blocked; rulesets on main, gh-pages, and all tags with the release App as the only bypass; the release App's secrets in a release environment and pypi limited to main and v*.*.* with the maintainer's required approval; explicit workflow permissions; docs.yml pushing gh-pages with the App's token; plcc-devcontainer archived. Two settings recorded as done were not (pypi reviewer; tag-ruleset bypass) and were fixed 2026-12-21; see notes. Verified by the 2.0.5 release: approval prompt, PyPI publish, GitHub Release, docs deploy, and bin/release/verify.bash v2.0.5 passing.
+<!-- SECTION:FINAL_SUMMARY:END -->
