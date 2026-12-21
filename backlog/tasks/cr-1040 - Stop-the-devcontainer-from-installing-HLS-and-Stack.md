@@ -1,9 +1,11 @@
 ---
 id: CR-1040
 title: Stop the devcontainer from installing HLS and Stack
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-21 15:47'
+updated_date: '2026-12-21 16:29'
 labels: []
 dependencies: []
 type: fix
