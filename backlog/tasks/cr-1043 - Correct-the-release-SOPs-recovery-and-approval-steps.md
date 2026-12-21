@@ -1,9 +1,11 @@
 ---
 id: CR-1043
 title: Correct the release SOP's recovery and approval steps
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-21 22:00'
+updated_date: '2026-12-21 22:05'
 labels: []
 dependencies: []
 type: docs
