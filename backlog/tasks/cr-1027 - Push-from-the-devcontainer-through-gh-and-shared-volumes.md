@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-21 12:40'
+updated_date: '2026-12-21 12:49'
 labels: []
 dependencies:
   - CR-1021
@@ -122,4 +122,6 @@ Host migration, follow-up: after a reboot, ssh-add -l on the host still says no 
 Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitconfig copying item: containers inherit the host's global core.excludesFile (here /Users/stoney/.config/git/gitignore, from the copied ~/.gitconfig), a path that does not exist in the container. So files the host's global gitignore hides show as untracked in every container; in plcc-ng-devcontainer's, .cc-history/ appeared and gh pr create warned of an uncommitted change. Harmless, but it invites committing them by accident.
 
 2026-12-21: Verification checklist, new Codespace on plcc-ng main ff4ffe40. The Codespace token has write access to dev and change-requests (push --dry-run accepted by both), which settles the change-requests grant left open at B5. Item 1 passes: pushed branch cr-1027-verify-codespace and opened draft PR #339 with gh. Item 9 passes: gh auth status shows the Codespace's GITHUB_TOKEN (ghu_). Item 2: this note was pushed from the Codespace with dev's bin/push.bash.
+
+2026-12-21: Codespace checklist, continued (plcc-ng, PR #339). Item 4: direct pushes to plcc-ng main, plcc-ng gh-pages and dev main all rejected (GH013). Item 5: force-push to change-requests main rejected (GH013). Item 6: a workflow change was accepted, as the spec expects in a Codespace; probe branch deleted. Item 7: tag push and gh release create for a new tag both refused (tag creation restricted). Item 8: gh workflow run refused, HTTP 403. Item 10: only the empty reset and gh are listed; with the token unset, git push failed in 0.18 s without a prompt. Item 11: no SSH agent or socket after postStart finished. Item 12: PR #339's CI token had Contents and Metadata read only; the release App's secrets exist only in the release environment. This note was committed before a plain rebuild and pushed after it, for item 3.
 <!-- SECTION:NOTES:END -->
