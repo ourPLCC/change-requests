@@ -1,11 +1,11 @@
 ---
 id: CR-1027
 title: Push from the devcontainer through gh and shared volumes
-status: In Progress
+status: Done
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-21 16:18'
+updated_date: '2026-12-21 16:22'
 labels: []
 dependencies:
   - CR-1021
@@ -139,3 +139,9 @@ Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitco
 
 Triage at close, 2026-12-21. (1) Verification asymmetry: settled. Read through the API today, all seven ourPLCC repos have active rulesets on main and on all tags, and on gh-pages where it exists (plcc-ng, course-materials-ng), none of which the maintainer can bypass; the release environments allow only main (languages-ng, course-materials-ng) or main and v* tags (plcc-ng, plcc-ng-devcontainer), and pypi allows main and v*.*.* with the maintainer's review. (2) Windows prerequisites, Apple Silicon untested, the Python extension's Ctrl+C, and the host's global gitignore not applying in containers: to become one new dev CR adding them to the org guide's 'Working in a devcontainer'. (3) VS Code copying ~/.gitconfig into containers: dropped; it supplies the name, email and signing setup, and the gitlab.com helper holds no token itself. (4) devcontainer-lock.json losing its final newline in a Codespace: dropped, harmless. (5) Rechecking the Codespace token's 12-hour lifetime: dropped; no record that the recheck was done, but the advice (restart the Codespace) is the same either way. The other deferred items were fixed on the branch, filed as CR-1036 to CR-1040, or settled in CR-1030.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed plcc-ng's devcontainer so people and agents can push from inside it: gh is git's only github.com credential helper, using a scoped token kept in a shared volume; dev and change-requests are cloned into shared volumes by bin/install/shared-clones.bash; nothing runs on the host, so Windows hosts and Codespaces work. Also added the agent deny rules, LF line endings and CONTRIBUTING's new setup section (PR #338, merge ff4ffe40). The spec's open checks were settled and the spec amended (dev PR #15). Verified by the spec's 12-item checklist on an Intel Mac, a Windows 11 laptop and a new Codespace, 2026-12-21. Apple Silicon is untested. Follow-ups: CR-1036, CR-1040, CR-1041.
+<!-- SECTION:FINAL_SUMMARY:END -->
