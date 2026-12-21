@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-13 13:53'
-updated_date: '2026-12-21 13:16'
+updated_date: '2026-12-21 22:00'
 labels: []
 dependencies: []
 references:
@@ -54,4 +54,6 @@ AC 7 evidence: ourPLCC/plcc-devcontainer is archived (public API, 2026-10-13).
 Side effect (2026-10-14): restricting classic tokens (AC 1) stopped Alain Kägi pushing to course-materials-ng, which he does with a personal token. Fixed by approving his fine-grained token 21150509 (owner alainkaegi; course-materials-ng only; Contents read/write). Contributors who push with classic tokens need a fine-grained token approved, or browser sign-in through gh or Git Credential Manager.
 
 2026-12-21: correction to the AC 3 evidence. The pypi environment had no required reviewer and allowed admin bypass, although the 2026-10-13 note says otherwise; only the branch and tag limits were in place. Found during CR-1027's checklist. No pypi deployment happened in between (last: 2.0.4, 2026-09-16). The maintainer set StoneyJackson as required reviewer, self-review allowed, admin bypass off; confirmed through the API. AC 6's release run should also show the approval prompt.
+
+2026-12-21: correction to the AC 2 evidence. The 'All tags' ruleset (25020571) had no bypass actors, so the 2.0.5 release run (50907254639, after CR-1020's merge) pushed its changelog commit c5da3d52 to main and was then refused the v2.0.5 tag (GH013, creations restricted). The maintainer added the ourPLCC Release Bot to its bypass list (Always allow); confirmed through the API. A fresh dispatched Release run (50908634934) tagged c5da3d52 as v2.0.5, waited for the pypi approval, published to PyPI, and created the GitHub Release. A Re-run of the failed run was avoided: it would have made a second release commit that main rejects as non-fast-forward. Remaining for AC 6: the docs deploy and bin/release/verify.bash v2.0.5. Seen in passing: plcc-ng-demo's 'tags' ruleset has no bypass actors either; it has no workflows and no tags, so nothing is blocked today.
 <!-- SECTION:NOTES:END -->
