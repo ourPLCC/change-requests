@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-21 13:16'
+updated_date: '2026-12-21 15:43'
 labels: []
 dependencies:
   - CR-1021
@@ -126,4 +126,6 @@ Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitco
 2026-12-21: Codespace checklist, continued (plcc-ng, PR #339). Item 4: direct pushes to plcc-ng main, plcc-ng gh-pages and dev main all rejected (GH013). Item 5: force-push to change-requests main rejected (GH013). Item 6: a workflow change was accepted, as the spec expects in a Codespace; probe branch deleted. Item 7: tag push and gh release create for a new tag both refused (tag creation restricted). Item 8: gh workflow run refused, HTTP 403. Item 10: only the empty reset and gh are listed; with the token unset, git push failed in 0.18 s without a prompt. Item 11: no SSH agent or socket after postStart finished. Item 12: PR #339's CI token had Contents and Metadata read only; the release App's secrets exist only in the release environment. This note was committed before a plain rebuild and pushed after it, for item 3.
 
 2026-12-21: item 3 passes on the new Codespace: after a plain rebuild the unpushed tracker commit (4ccad27) was still there, and bin/push.bash, git push and gh pr create (PR #340) all worked with no new login. All 12 checklist items now pass on a new Codespace. PRs #339 and #340 closed unmerged, branches deleted. Next: a Windows host, then the macOS host. For triage at close: building the Codespace strips the final newline from .devcontainer/devcontainer-lock.json, so a fresh Codespace shows the file as modified; no version changes, harmless.
+
+2026-12-21: Verification checklist, Windows host (Windows 11, Docker Desktop on WSL 3.0.5, x86-64, about 7.4 GB RAM), plcc-ng main ff4ffe40 opened with Clone Repository in Container Volume. Item 1 passes: pushed cr-1027-verify-windows and opened draft PR #341. Item 4: direct pushes to plcc-ng main, gh-pages and dev main rejected (GH013). Item 5: force-push to change-requests main rejected (GH013). Item 6: workflow push refused (token lacks workflow scope). Item 7: tag push and gh release create refused (tag creation restricted). Item 8: gh workflow run refused, HTTP 403. Item 9: fine-grained token (github_pat_). Item 10: VS Code added its own forwarding credential.helper in /etc/gitconfig and ~/.gitconfig, and the github.com reset cleared it, leaving only gh (B4 could not exercise this); with gh logged out, git push failed in 1.4 s with no prompt. Item 2: this note was pushed from this container with dev's bin/push.bash.
 <!-- SECTION:NOTES:END -->
