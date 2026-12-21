@@ -1,0 +1,24 @@
+---
+id: CR-1040
+title: Stop the devcontainer from installing HLS and Stack
+status: To Do
+assignee: []
+created_date: '2026-12-21 15:47'
+labels: []
+dependencies: []
+type: fix
+project: plcc-ng
+ordinal: 32000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The devcontainer's postStartCommand sets BOOTSTRAP_HASKELL_INSTALL_HLS=0 and BOOTSTRAP_HASKELL_INSTALL_STACK=0 to skip both. The ghcup installer treats any non-empty HLS value as yes, and has no INSTALL_STACK setting. So every new or rebuilt container downloads and unpacks both. HLS alone takes 2.5 GB, which is slow on a poor connection and helps fill Docker's disk. plcc-ng uses neither.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 In a newly built container, ghc and cabal are installed, and haskell-language-server and stack are not
+- [ ] #2 The Haskell roundtrip test (bin/test/e2e_haskell_roundtrip.bash) passes in that container
+<!-- AC:END -->
