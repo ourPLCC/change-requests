@@ -1,9 +1,11 @@
 ---
 id: CR-190
-title: 'A program error kills the plcc-rep session and blames the specification'
-status: To Do
-assignee: []
+title: A program error kills the plcc-rep session and blames the specification
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-08-15'
+updated_date: '2026-12-21 23:22'
 labels: []
 dependencies: []
 type: fix
