@@ -5,9 +5,11 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-15'
-updated_date: '2026-12-21 23:22'
+updated_date: '2026-12-21 23:40'
 labels: []
 dependencies: []
+references:
+  - ../../../plcc-ng/dev-docs/specs/2026-12-21-rep-runtime-errors-design.md
 type: fix
 project: plcc-ng
 ---
@@ -129,3 +131,9 @@ rebuilt from scratch against plcc-ng alone.
 
 Migrated from plcc-ng #191.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Stack exhaustion on Python, Java, and JavaScript is reported as a runtime_error with the target's native exception type and message, and the session continues; the reproduction in this CR prints 1, the runtime error, then 2, and exits 0
+- [ ] #2 A runtime_error or specification_error whose message is empty prints without a dangling separator (e.g. 'Runtime error: StackOverflowError')
+<!-- AC:END -->
