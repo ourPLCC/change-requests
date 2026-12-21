@@ -1,11 +1,11 @@
 ---
 id: CR-1020
 title: Class diagram shows list fields as their element type
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-12 17:53'
-updated_date: '2026-12-21 21:34'
+updated_date: '2026-12-21 21:49'
 labels: []
 dependencies: []
 type: fix
@@ -53,7 +53,13 @@ token COMMA ','
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A field from an arbno (`**=`) rule is shown in the class diagram as `List[T]`, where T is its element type
-- [ ] #2 Fields from `::=` rules are rendered unchanged
-- [ ] #3 A unit test in the class-diagram emitter covers a list field
+- [x] #1 A field from an arbno (`**=`) rule is shown in the class diagram as `List[T]`, where T is its element type
+- [x] #2 Fields from `::=` rules are rendered unchanged
+- [x] #3 A unit test in the class-diagram emitter covers a list field
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed the class-diagram PlantUML emitter to render fields the model marks is_list as List[T]; other fields are unchanged. Verified by new unit tests for a list and a non-list field, by the CR's example spec now giving numList: List[Token], and by passing CI on plcc-ng PR #346 (merged as a9a1acb1).
+<!-- SECTION:FINAL_SUMMARY:END -->
