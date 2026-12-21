@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@stoney'
 created_date: '2026-10-13 13:54'
-updated_date: '2026-12-21 15:48'
+updated_date: '2026-12-21 16:00'
 labels: []
 dependencies:
   - CR-1021
@@ -130,4 +130,6 @@ Discovered 2026-12-20, during CR-1030's smoke test, for triage with the ~/.gitco
 2026-12-21: Verification checklist, Windows host (Windows 11, Docker Desktop on WSL 3.0.5, x86-64, about 7.4 GB RAM), plcc-ng main ff4ffe40 opened with Clone Repository in Container Volume. Item 1 passes: pushed cr-1027-verify-windows and opened draft PR #341. Item 4: direct pushes to plcc-ng main, gh-pages and dev main rejected (GH013). Item 5: force-push to change-requests main rejected (GH013). Item 6: workflow push refused (token lacks workflow scope). Item 7: tag push and gh release create refused (tag creation restricted). Item 8: gh workflow run refused, HTTP 403. Item 9: fine-grained token (github_pat_). Item 10: VS Code added its own forwarding credential.helper in /etc/gitconfig and ~/.gitconfig, and the github.com reset cleared it, leaving only gh (B4 could not exercise this); with gh logged out, git push failed in 1.4 s with no prompt. Item 2: this note was pushed from this container with dev's bin/push.bash.
 
 2026-12-21: Windows checklist, continued. Item 11: after postStart finished, SSH_AUTH_SOCK empty, no agent, no vscode-ssh-auth socket. Item 12: PR #341's CI token had Contents and Metadata read only; the release App's secrets exist only in the release environment. This note was committed before a rebuild and pushed after it, for item 3.
+
+2026-12-21: item 3 passes on Windows: after a rebuild the unpushed tracker commit was still there (f41ad6b, rebased to acdca4a), and bin/push.bash, git push and gh pr create (PR #342) worked with no new login. All 12 checklist items pass on the Windows host. For triage at close: (1) What Windows needed first: Git installed; VS Code's 'Execute In WSL' turned off, because the laptop had a second Docker in Ubuntu; 'Mount Wayland Socket' turned off, because Docker Desktop could not mount Ubuntu's display socket and the container would not start; sleep turned off, since the first build probably died when the laptop slept. WSL was also old and was updated. Decide whether CONTRIBUTING should say so. (2) No host tested is ARM: the Codespace, the laptop and the maintainer's Mac are all x86-64, so building plcc-ng's container on Apple Silicon is untested. (3) VS Code's Python extension activates the virtual environment in a new terminal by sending Ctrl+C, which interrupted a running gh pr create. Cleanup done: PRs #341 and #342 closed unmerged, branches, test token and the laptop's containers and volumes deleted. Next: the macOS host.
 <!-- SECTION:NOTES:END -->
