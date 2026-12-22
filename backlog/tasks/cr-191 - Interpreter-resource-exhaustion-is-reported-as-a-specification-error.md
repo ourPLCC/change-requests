@@ -1,11 +1,11 @@
 ---
 id: CR-191
 title: Interpreter resource exhaustion is reported as a specification error
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-15'
-updated_date: '2026-12-21 23:40'
+updated_date: '2026-12-22 11:52'
 labels: []
 dependencies: []
 references:
@@ -134,6 +134,12 @@ Migrated from plcc-ng #191.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Stack exhaustion on Python, Java, and JavaScript is reported as a runtime_error with the target's native exception type and message, and the session continues; the reproduction in this CR prints 1, the runtime error, then 2, and exits 0
-- [ ] #2 A runtime_error or specification_error whose message is empty prints without a dangling separator (e.g. 'Runtime error: StackOverflowError')
+- [x] #1 Stack exhaustion on Python, Java, and JavaScript is reported as a runtime_error with the target's native exception type and message, and the session continues; the reproduction in this CR prints 1, the runtime error, then 2, and exits 0
+- [x] #2 A runtime_error or specification_error whose message is empty prints without a dangling separator (e.g. 'Runtime error: StackOverflowError')
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Stack exhaustion is now a runtime_error with the target's native type and message, and the plcc-rep session continues: on merged main (6858842), this CR's reproduction prints 1, "Runtime error: RecursionError: maximum recursion depth exceeded", 2, and exits 0. Java (StackOverflowError) and JavaScript (RangeError) are covered by java-emit.bats and javascript/emit_test.py; Haskell is not tested for stack exhaustion, since GHC's default stack is large. Labels drop the separator when the message is empty (records_test.py: "Runtime error: StackOverflowError"). Delivered with CR-190 in PR #348 under dev-docs/specs/2026-12-21-rep-runtime-errors-design.md; no special label for stack exhaustion, by decision recorded there.
+<!-- SECTION:FINAL_SUMMARY:END -->
