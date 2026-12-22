@@ -1,11 +1,11 @@
 ---
 id: CR-190
 title: A program error kills the plcc-rep session and blames the specification
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-15'
-updated_date: '2026-12-21 23:40'
+updated_date: '2026-12-22 11:55'
 labels: []
 dependencies: []
 references:
@@ -173,11 +173,17 @@ Migrated from plcc-ng #190.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 On all four targets (Python, Java, JavaScript, Haskell), an exception other than LanguageError raised by the entry point produces a runtime_error record, and the interpreter goes on reading input
-- [ ] #2 plcc-rep prints a runtime_error on stdout as 'Runtime error: <type>: <message>', continues with the next input, and exits 0; the reproduction in this CR prints 1, the runtime error, then 2
-- [ ] #3 An input the interpreter cannot load, or an entry point that returns a non-string, still produces specification_error and ends the session with exit status 1
-- [ ] #4 On Haskell, an exception anywhere in the returned string is caught as a runtime_error rather than killing the interpreter, and its type and message are not the same text
-- [ ] #5 The text plcc-rep prints for each interpreter record comes from a function that neither prints nor exits and can be imported from outside plcc.cmd
-- [ ] #6 plcc-rep.md, semantic.md, the four language pages, and the extension guide's _run() protocol describe runtime errors as the spec says
-- [ ] #7 The release notes say that such an input used to make plcc-rep exit 1 and now exits 0
+- [x] #1 On all four targets (Python, Java, JavaScript, Haskell), an exception other than LanguageError raised by the entry point produces a runtime_error record, and the interpreter goes on reading input
+- [x] #2 plcc-rep prints a runtime_error on stdout as 'Runtime error: <type>: <message>', continues with the next input, and exits 0; the reproduction in this CR prints 1, the runtime error, then 2
+- [x] #3 An input the interpreter cannot load, or an entry point that returns a non-string, still produces specification_error and ends the session with exit status 1
+- [x] #4 On Haskell, an exception anywhere in the returned string is caught as a runtime_error rather than killing the interpreter, and its type and message are not the same text
+- [x] #5 The text plcc-rep prints for each interpreter record comes from a function that neither prints nor exits and can be imported from outside plcc.cmd
+- [x] #6 plcc-rep.md, semantic.md, the four language pages, and the extension guide's _run() protocol describe runtime errors as the spec says
+- [x] #7 The release notes say that such an input used to make plcc-rep exit 1 and now exits 0
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+An exception other than LanguageError raised while a program runs is now a runtime_error record on all four targets, and the plcc-rep session continues (PR #348, spec dev-docs/specs/2026-12-21-rep-runtime-errors-design.md). On merged main (6858842), this CR's reproduction prints 1, "Runtime error: ValueError: chr() arg not in range(0x110000)", 2, and exits 0. Verified per criterion: per-target tests in python/ and javascript/emit_test.py, java-emit.bats, and haskell_roundtrip.bats (#1); plcc-rep.bats "continues after a runtime error" (#2); load-failure and non-string tests on every target, Haskell now also exiting 1 on a load failure (#3); haskell_roundtrip.bats inputs with exceptions deep in the result and in the message (#4); plcc.lang.records.interpreter_record_text (#5); docs commit 4cf2adb (#6); the release note is in CHANGELOG.md under v2.0.6 (#7). Follow-ups filed separately: CR-1044 (functional.bash hides failed tiers) and a draft on standalone error reporting for low-level commands.
+<!-- SECTION:FINAL_SUMMARY:END -->
