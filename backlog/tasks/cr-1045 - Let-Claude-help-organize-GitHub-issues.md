@@ -1,9 +1,11 @@
 ---
 id: CR-1045
 title: Let Claude help organize GitHub issues
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-22 12:04'
+updated_date: '2026-12-22 12:06'
 labels: []
 dependencies: []
 type: chore
