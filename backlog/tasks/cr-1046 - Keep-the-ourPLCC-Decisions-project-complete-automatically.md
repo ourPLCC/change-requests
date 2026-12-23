@@ -5,10 +5,13 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-23 14:54'
+updated_date: '2026-12-23 14:54'
 labels: []
 dependencies: []
 references:
   - 'https://github.com/ourPLCC/plcc-ng/issues/349'
+  - >-
+    ../../../dev/dev-docs/specs/2026-12-23-decisions-project-automation-design.md
 type: chore
 project: dev
 ordinal: 37000
