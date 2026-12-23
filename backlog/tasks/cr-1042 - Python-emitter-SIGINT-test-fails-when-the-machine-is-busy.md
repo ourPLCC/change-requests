@@ -1,9 +1,11 @@
 ---
 id: CR-1042
 title: Python emitter SIGINT test fails when the machine is busy
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-21 17:16'
+updated_date: '2026-12-23 19:29'
 labels: []
 dependencies: []
 type: test
