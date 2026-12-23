@@ -1,0 +1,37 @@
+---
+id: CR-1046
+title: Keep the ourPLCC Decisions project complete automatically
+status: In Progress
+assignee:
+  - '@StoneyJackson'
+created_date: '2026-12-23 14:54'
+labels: []
+dependencies: []
+references:
+  - 'https://github.com/ourPLCC/plcc-ng/issues/349'
+type: chore
+project: dev
+ordinal: 37000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The leads adopted the ourPLCC Decisions project (plcc-ng#349) to record their decisions on issues across the org; its Needs approval view is their meeting agenda. GitHub's one built-in auto-add rule covers only plcc-ng, so issues in every other repo reach the agenda only if someone adds them by hand, and anything nobody adds is never decided. We want every open issue in the org's active repos on the project within the hour, a way to exempt issues that need no decision, and to hear about it when that automation fails or stops.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 bin/decisions.py adds to project 2 every open issue in a non-archived ourPLCC repo with issues turned on that is not already on it, using only the standard library, with unittest tests run by check.yml
+- [ ] #2 It fails the run, with a readable summary, when a covered repo lacks approved or no-approval-needed, or when an open issue from an archived repo is on the project
+- [ ] #3 Each run that gets past the adds rewrites the project short description to the fixed sentence, the README pointer, and "Last checked by ourPLCC Decisions bot: … UTC"
+- [ ] #4 A dry-run mode prints what it would add and report, and writes nothing
+- [ ] #5 .github/workflows/decisions.yml runs it hourly at minute 17 and on manual trigger, with a token from the ourPLCC Decisions bot App
+- [ ] #6 The App exists with org Projects read/write and repo Issues read-only, installed on all repos; its ID and key are org secrets available only to dev
+- [ ] #7 approved and no-approval-needed exist in every covered repo and are org default labels
+- [ ] #8 dev has issues turned on; change-requests has them turned off
+- [ ] #9 The Needs approval view excludes no-approval-needed
+- [ ] #10 The project README holds the rules: do not remove items, what no-approval-needed means, adding an outside pull request by hand, the archiving rule, and what a stale "last checked" line means
+- [ ] #11 The org guide Tracking work section says issues about how the org works go to dev
+- [ ] #12 A real scheduled run on main adds the outstanding issues and updates the "last checked" line
+<!-- AC:END -->
