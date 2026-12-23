@@ -3,9 +3,11 @@ id: CR-1017
 title: >-
   Devcontainer marks a hard-coded path safe for git instead of the workspace
   folder
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-10-11 18:31'
+updated_date: '2026-12-23 18:35'
 labels: []
 dependencies: []
 type: chore
