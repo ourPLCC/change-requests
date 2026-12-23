@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-23 14:54'
-updated_date: '2026-12-23 14:54'
+updated_date: '2026-12-23 18:03'
 labels: []
 dependencies: []
 references:
@@ -38,3 +38,11 @@ The leads adopted the ourPLCC Decisions project (plcc-ng#349) to record their de
 - [ ] #11 The org guide Tracking work section says issues about how the org works go to dev
 - [ ] #12 A real scheduled run on main adds the outstanding issues and updates the "last checked" line
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+dev's README still says to report problems and ideas on the relevant code repository. AC #11 updates only the org guide's Tracking work section, so the README also needs to say that issues about how the org works go to dev.
+
+Interaction with dev#21, the proposal to archive plcc, languages, course-materials, plcc-in-gitpod, plcc-intellij, CCSCNE-2025, CCSCNE-2026, and Course-Template-2024: until those repos are archived, the automation adds their open issues (24 in all) to the Needs approval view, and AC #7 puts both labels in them. AC #2 fits #21's rule that each repo's issues are triaged before it is archived. Decide whether those repos are covered meanwhile, or whether their issues get no-approval-needed.
+<!-- SECTION:NOTES:END -->
