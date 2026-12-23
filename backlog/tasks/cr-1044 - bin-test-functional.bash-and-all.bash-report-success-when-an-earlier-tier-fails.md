@@ -3,9 +3,11 @@ id: CR-1044
 title: >-
   bin/test/functional.bash and all.bash report success when an earlier tier
   fails
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-22 11:50'
+updated_date: '2026-12-23 18:05'
 labels: []
 dependencies: []
 type: fix
