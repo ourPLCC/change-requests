@@ -1,10 +1,11 @@
 ---
 id: CR-1011
 title: Document the spec supersession convention
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-10-10 16:18'
-updated_date: '2026-10-10 19:14'
+updated_date: '2026-12-23 18:55'
 labels: []
 dependencies:
   - CR-1012
@@ -27,7 +28,7 @@ The convention applies across all ourPLCC repos, so it belongs in the org develo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The documentation contributors read for spec guidance states that a merged spec is not edited; specs change only on their own branch during implementation
+- [ ] #1 The documentation contributors read for spec guidance states that a spec is frozen once its implementation is done (every CR implementing it is Done), and that until then a problem found in its design is fixed in the spec itself, from whichever repo's work finds it
 - [ ] #2 It states that a newer spec lists each spec it overrides in a `## Supersedes` section, linking the spec and stating the scope (entirely, or which parts)
 - [ ] #3 It states that specs do not carry forward "superseded by" links, and tells readers to search both the repo's and the org's dev-docs/specs/ for a spec's filename to find anything that supersedes it
 <!-- AC:END -->
