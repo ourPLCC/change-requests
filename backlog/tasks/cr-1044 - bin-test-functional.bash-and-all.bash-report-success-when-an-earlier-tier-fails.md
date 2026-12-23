@@ -3,11 +3,11 @@ id: CR-1044
 title: >-
   bin/test/functional.bash and all.bash report success when an earlier tier
   fails
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-22 11:50'
-updated_date: '2026-12-23 18:05'
+updated_date: '2026-12-23 18:31'
 labels: []
 dependencies: []
 type: fix
@@ -29,8 +29,18 @@ CI is not affected: .github/workflows/ci.yml runs each tier script separately. T
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 bin/test/functional.bash exits nonzero when any tier fails, whichever tier it is
-- [ ] #2 bin/test/all.bash exits nonzero when any script it runs fails
-- [ ] #3 A cached replay of a run with a failed tier also exits nonzero
-- [ ] #4 A test in the commands tier shows a failing first tier making the runner exit nonzero
+- [x] #1 bin/test/functional.bash exits nonzero when any tier fails, whichever tier it is
+- [x] #2 bin/test/all.bash exits nonzero when any script it runs fails
+- [x] #3 A cached replay of a run with a failed tier also exits nonzero
+- [x] #4 A test in the commands tier shows a failing first tier making the runner exit nonzero
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Fixed in plcc-ng PR #350 (merge b303f25c). run_cached in bin/test/_cache.bash ran each runner's command on the left of `||`, where bash ignores `set -e`, so functional.bash and all.bash went past a failed tier and cached the last tier's status. It now runs the command with `set -e` in a subshell of its own on every path, and reads the status from PIPESTATUS.
+
+Evidence: tests/bats/commands/cache.bats shows a command whose middle step fails stops there and fails the run, on a cache miss, a cached replay (AC #3), with PLCC_NO_TEST_CACHE=1, and without git. tests/bats/commands/test-runners.bats runs the real functional.bash (AC #1, #4) and all.bash (AC #2) with a failing first stand-in and shows each exits nonzero and runs nothing after it. All CI checks passed on the PR.
+
+Side effect: on a cached run, every runner now stops at its first failure (e.g. docs.bash skips its bats half after the identity check fails), matching how they already ran uncached and in CI.
+<!-- SECTION:FINAL_SUMMARY:END -->
