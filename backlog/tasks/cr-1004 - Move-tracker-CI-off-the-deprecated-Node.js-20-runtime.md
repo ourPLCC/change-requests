@@ -1,10 +1,10 @@
 ---
 id: CR-1004
-title: Move tracker CI off the deprecated Node.js 20 runtime
+title: Move dev's workflows off the deprecated Node.js 20 runtime
 status: To Do
 assignee: []
 created_date: '2026-10-09 11:39'
-updated_date: '2026-10-10 19:14'
+updated_date: '2026-12-24 16:45'
 labels: []
 dependencies: []
 type: chore
@@ -14,12 +14,12 @@ project: dev
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-GitHub Actions annotates every run of the `check` workflow ([check.yml](../../../dev/.github/workflows/check.yml)) with a warning: the actions it uses target Node.js 20, which is deprecated, and are being forced onto a newer runtime. The workflow also pins `node-version: "20"` for installing the `backlog` CLI. Once Node.js 20 support is removed, CI could break or silently run on an untested runtime.
+GitHub Actions annotates every run of the `check` workflow ([check.yml](../../../dev/.github/workflows/check.yml)) and the `decisions` workflow ([decisions.yml](../../../dev/.github/workflows/decisions.yml)) with a warning: actions they use target Node.js 20, which is deprecated, and are being forced onto a newer runtime. `check` also pins `node-version: "20"` for installing the `backlog` CLI. Once Node.js 20 support is removed, CI could break or silently run on an untested runtime, and the ourPLCC Decisions project could stop being updated.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `actions/checkout`, `actions/setup-python`, and `actions/setup-node` are on releases that run on a supported Node.js runtime
-- [ ] #2 `setup-node` installs a supported Node.js LTS, and the version pinned in `.backlog-version` still installs and passes `backlog doctor` on it
-- [ ] #3 The `check` workflow passes with no Node.js deprecation annotation
+- [ ] #1 In both workflows, `actions/checkout`, `actions/setup-python`, and `actions/setup-node` are on releases that run on a supported Node.js runtime
+- [ ] #2 In `check`, `setup-node` installs a supported Node.js LTS, and the version pinned in `.backlog-version` still installs and passes `backlog doctor` on it
+- [ ] #3 The `check` and `decisions` workflows each pass on main with no Node.js deprecation annotation
 <!-- AC:END -->
