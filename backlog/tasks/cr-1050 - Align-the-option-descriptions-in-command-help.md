@@ -1,9 +1,11 @@
 ---
 id: CR-1050
 title: Align the option descriptions in command help
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
+updated_date: '2026-12-24 18:18'
 labels: []
 dependencies: []
 references:
