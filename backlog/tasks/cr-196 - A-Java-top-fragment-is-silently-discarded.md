@@ -5,9 +5,11 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-06'
-updated_date: '2026-12-24 19:26'
+updated_date: '2026-12-24 19:30'
 labels: []
 dependencies: []
+references:
+  - ../../../plcc-ng/dev-docs/specs/2026-12-24-java-top-fragment-design.md
 type: fix
 project: plcc-ng
 ---
@@ -99,3 +101,16 @@ file-relative and a single module has no per-class file.
 
 Migrated from plcc-ng #196.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A Java 'top' fragment is rendered in the generated class file before the import fragments, for concrete and abstract classes
+- [ ] #2 Generated Java is unchanged for specs with no 'top' fragment
+- [ ] #3 docs/language-guide/languages/java.md describes 'top' as before the imports, for file header comments, and says package declarations are not supported
+<!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Found while designing: JavaScript accepts a ':class' fragment and silently drops it (javascript/emit.py never selects it; the docs say JavaScript has no class hook, but nothing reports an error). Haskell appears, from reading emit.py and validate.py (not reproduced), to drop ':class' and ':init' the same way. Triage at close.
+<!-- SECTION:NOTES:END -->
