@@ -5,9 +5,12 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 21:08'
-updated_date: '2026-12-24 21:15'
+updated_date: '2026-12-24 21:16'
 labels: []
 dependencies: []
+references:
+  - >-
+    ../../../plcc-ng/dev-docs/specs/2026-12-24-reject-unsupported-hooks-design.md
 type: fix
 project: plcc-ng
 ordinal: 45000
@@ -37,4 +40,5 @@ Found while working on CR-196, which fixed the same silent discard for Java's `t
 - [ ] #1 plcc-javascript-emit rejects a ':class' fragment with an error naming the class and the hook, and exits nonzero
 - [ ] #2 plcc-haskell-emit rejects ':class' and ':init' fragments with an error naming the class and the hook, and exits nonzero
 - [ ] #3 Specs that do not use those hooks generate the same output as before
+- [ ] #4 The JavaScript and Haskell guides say that using an unsupported hook is an error
 <!-- AC:END -->
