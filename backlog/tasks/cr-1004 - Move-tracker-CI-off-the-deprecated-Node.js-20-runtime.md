@@ -4,7 +4,7 @@ title: Move dev's workflows off the deprecated Node.js 20 runtime
 status: To Do
 assignee: []
 created_date: '2026-10-09 11:39'
-updated_date: '2026-12-24 16:45'
+updated_date: '2026-12-24 16:51'
 labels: []
 dependencies: []
 type: chore
@@ -22,4 +22,11 @@ GitHub Actions annotates every run of the `check` workflow ([check.yml](../../..
 - [ ] #1 In both workflows, `actions/checkout`, `actions/setup-python`, and `actions/setup-node` are on releases that run on a supported Node.js runtime
 - [ ] #2 In `check`, `setup-node` installs a supported Node.js LTS, and the version pinned in `.backlog-version` still installs and passes `backlog doctor` on it
 - [ ] #3 The `check` and `decisions` workflows each pass on main with no Node.js deprecation annotation
+- [ ] #4 `decisions` gets its App token with `client-id` instead of the deprecated `app-id`, and a run on main succeeds with no `app-id` deprecation warning
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+The client-id switch needs the ourPLCC Decisions bot App's client ID, probably as a new org secret available only to dev; the maintainer must add it before the change merges. Once a run on main succeeds, the DECISIONS_APP_ID secret can be deleted.
+<!-- SECTION:NOTES:END -->
