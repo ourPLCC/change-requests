@@ -1,11 +1,11 @@
 ---
 id: CR-196
 title: A Java `top` fragment is silently discarded
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-10-06'
-updated_date: '2026-12-24 19:30'
+updated_date: '2026-12-24 21:07'
 labels: []
 dependencies: []
 references:
@@ -104,13 +104,21 @@ Migrated from plcc-ng #196.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Java 'top' fragment is rendered in the generated class file before the import fragments, for concrete and abstract classes
-- [ ] #2 Generated Java is unchanged for specs with no 'top' fragment
-- [ ] #3 docs/language-guide/languages/java.md describes 'top' as before the imports, for file header comments, and says package declarations are not supported
+- [x] #1 A Java 'top' fragment is rendered in the generated class file before the import fragments, for concrete and abstract classes
+- [x] #2 Generated Java is unchanged for specs with no 'top' fragment
+- [x] #3 docs/language-guide/languages/java.md describes 'top' as before the imports, for file header comments, and says package declarations are not supported
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Found while designing: JavaScript accepts a ':class' fragment and silently drops it (javascript/emit.py never selects it; the docs say JavaScript has no class hook, but nothing reports an error). Haskell appears, from reading emit.py and validate.py (not reproduced), to drop ':class' and ':init' the same way. Triage at close.
+
+At close: confirmed by running the emitters. plcc-javascript-emit drops ':class'; plcc-haskell-emit drops ':class' and ':init'; both exit 0 with no message.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Java 'top' fragments are now rendered at the start of the class file, before the import fragments, instead of being dropped; java.md now describes 'top' as for file header comments and says package declarations are not supported. Merged in https://github.com/ourPLCC/plcc-ng/pull/357 and released in v2.0.11. Verified by a new unit test for concrete and abstract classes, a plcc-make build of the CR's example, a byte-identical comparison with the previous output for a sample model without 'top', and passing CI.
+<!-- SECTION:FINAL_SUMMARY:END -->
