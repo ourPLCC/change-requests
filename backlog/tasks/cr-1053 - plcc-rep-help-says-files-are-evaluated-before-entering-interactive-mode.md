@@ -1,9 +1,11 @@
 ---
 id: CR-1053
 title: plcc-rep --help says files are evaluated before entering interactive mode
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 17:48'
+updated_date: '2026-12-24 18:18'
 labels: []
 dependencies: []
 type: fix
