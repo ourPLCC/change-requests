@@ -1,0 +1,29 @@
+---
+id: CR-1051
+title: Stop singling out -v in the usage line of every command
+status: To Do
+assignee: []
+created_date: '2026-12-24 17:06'
+labels: []
+dependencies: []
+references:
+  - 'https://github.com/ourPLCC/plcc-ng/issues/319'
+type: fix
+project: plcc-ng
+ordinal: 42000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The usage line reads `plcc-scan [-v ...] [options] [SOURCE ...]`. It puts `-v` first, though a beginner needs `-h` most. Every command that takes `-v` does the same.
+
+The usage line is not only text: docopt parses the options from it, and `[-v ...]` may be what lets `-v` be repeated. The issue suggests `[options]` alone or `[-h] [options]`; which to use is open.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 No plcc-* command singles out -v in its usage line, and all of them use the same form
+- [ ] #2 Repeating the flag (-v, -vv, -vvv, and -v -v) still sets the same verbosity levels, shown by a test
+- [ ] #3 Usage lines in docs/ match the commands
+<!-- AC:END -->
