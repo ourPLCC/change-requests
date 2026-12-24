@@ -1,9 +1,11 @@
 ---
 id: CR-1048
 title: plcc-parse shows - instead of the source file's name
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
+updated_date: '2026-12-24 17:12'
 labels: []
 dependencies: []
 references:
