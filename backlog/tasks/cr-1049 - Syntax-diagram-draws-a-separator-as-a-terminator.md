@@ -1,9 +1,11 @@
 ---
 id: CR-1049
 title: Syntax diagram draws a **= separator as a terminator
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
+updated_date: '2026-12-24 18:43'
 labels: []
 dependencies: []
 references:
