@@ -1,11 +1,11 @@
 ---
 id: CR-185
 title: 'plcc-rep parses each SOURCE independently, unlike PLCC''s `rep`'
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-11'
-updated_date: '2026-12-24 17:48'
+updated_date: '2026-12-24 17:55'
 labels: []
 dependencies: []
 type: docs
@@ -79,9 +79,9 @@ Migrated from plcc-ng #185.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/migration.md has a Breaking behavior changes entry saying each SOURCE is parsed separately, with cat f1 f2 | plcc-rep as the way to get the old behavior
-- [ ] #2 The rep row of the migration command table notes the change
-- [ ] #3 The plcc-scan, plcc-parse, and plcc-rep pages say each SOURCE is handled separately
+- [x] #1 docs/migration.md has a Breaking behavior changes entry saying each SOURCE is parsed separately, with cat f1 f2 | plcc-rep as the way to get the old behavior
+- [x] #2 The rep row of the migration command table notes the change
+- [x] #3 The plcc-scan, plcc-parse, and plcc-rep pages say each SOURCE is handled separately
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -89,3 +89,9 @@ Migrated from plcc-ng #185.
 <!-- SECTION:NOTES:BEGIN -->
 Decided with Stoney 2026-12-24: document the difference; plcc-rep keeps parsing each SOURCE separately. Done in one PR with CR-1052.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Documented that plcc-ng handles each source file separately, unlike PLCC's rep: a breaking-change entry and a rep row note in docs/migration.md, and a line on the plcc-scan, plcc-parse, and plcc-rep pages. No behavior change. Merged in https://github.com/ourPLCC/plcc-ng/pull/354. Verified by running the two-file example through plcc-rep, the documentation example tests, and reading the merged pages on main.
+<!-- SECTION:FINAL_SUMMARY:END -->
