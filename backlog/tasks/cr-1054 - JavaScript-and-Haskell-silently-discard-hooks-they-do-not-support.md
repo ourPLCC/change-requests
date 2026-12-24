@@ -1,9 +1,11 @@
 ---
 id: CR-1054
 title: JavaScript and Haskell silently discard hooks they do not support
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 21:08'
+updated_date: '2026-12-24 21:15'
 labels: []
 dependencies: []
 type: fix
