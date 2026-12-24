@@ -5,11 +5,13 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-24 18:43'
+updated_date: '2026-12-24 18:54'
 labels: []
 dependencies: []
 references:
   - 'https://github.com/ourPLCC/plcc-ng/issues/326'
+  - >-
+    ../../../plcc-ng/dev-docs/specs/2026-12-24-syntax-diagram-separator-design.md
 type: fix
 project: plcc-ng
 ordinal: 40000
