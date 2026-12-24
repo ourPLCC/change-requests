@@ -1,9 +1,11 @@
 ---
 id: CR-196
-title: 'A Java `top` fragment is silently discarded'
-status: To Do
-assignee: []
+title: A Java `top` fragment is silently discarded
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-10-06'
+updated_date: '2026-12-24 19:26'
 labels: []
 dependencies: []
 type: fix
