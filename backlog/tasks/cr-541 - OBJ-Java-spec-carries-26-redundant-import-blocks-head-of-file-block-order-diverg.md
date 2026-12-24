@@ -1,9 +1,13 @@
 ---
 id: CR-541
-title: 'OBJ Java spec carries 26 redundant :import blocks; head-of-file block order diverges'
-status: To Do
-assignee: []
+title: >-
+  OBJ Java spec carries 26 redundant :import blocks; head-of-file block order
+  diverges
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-08-12'
+updated_date: '2026-12-24 21:14'
 labels: []
 dependencies: []
 type: refactor
