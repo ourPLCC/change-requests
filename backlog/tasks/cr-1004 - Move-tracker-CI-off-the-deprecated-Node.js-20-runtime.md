@@ -1,10 +1,11 @@
 ---
 id: CR-1004
 title: Move dev's workflows off the deprecated Node.js 20 runtime
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-10-09 11:39'
-updated_date: '2026-12-24 16:51'
+updated_date: '2026-12-24 19:15'
 labels: []
 dependencies: []
 type: chore
