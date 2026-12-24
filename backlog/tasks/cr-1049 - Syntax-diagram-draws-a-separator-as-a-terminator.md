@@ -1,11 +1,11 @@
 ---
 id: CR-1049
 title: Syntax diagram draws a **= separator as a terminator
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-24 18:54'
+updated_date: '2026-12-24 19:03'
 labels: []
 dependencies: []
 references:
@@ -27,8 +27,14 @@ For `<List> **= <NUM> +COMMA`, the syntax diagram shows a COMMA after every NUM,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The diagram for a **= rule with a separator accepts zero items, one item, and several items with the separator only between them
-- [ ] #2 The diagram for a **= rule without a separator is unchanged
-- [ ] #3 A **= rule with a separator that shares its nonterminal with an empty or another alternative still produces a correct diagram
-- [ ] #4 PlantUML renders the example from the issue without a syntax error
+- [x] #1 The diagram for a **= rule with a separator accepts zero items, one item, and several items with the separator only between them
+- [x] #2 The diagram for a **= rule without a separator is unchanged
+- [x] #3 A **= rule with a separator that shares its nonterminal with an empty or another alternative still produces a correct diagram
+- [x] #4 PlantUML renders the example from the issue without a syntax error
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed the PlantUML syntax-diagram emitter to render a **= rule with a separator as [ item, { SEP, item } ], so the separator appears only between items. Verified by unit tests for the separated, multi-symbol, no-separator, and shared-nonterminal cases, a command test running the grammar from the issue, passing CI on https://github.com/ourPLCC/plcc-ng/pull/356 (merged 2026-12-24), and rendering the issue's example on plantuml.com without a syntax error.
+<!-- SECTION:FINAL_SUMMARY:END -->
