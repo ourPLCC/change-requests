@@ -3,11 +3,11 @@ id: CR-541
 title: >-
   OBJ Java spec carries 26 redundant :import blocks; head-of-file block order
   diverges
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-12'
-updated_date: '2026-12-24 21:24'
+updated_date: '2026-12-24 22:13'
 labels: []
 dependencies: []
 references:
@@ -77,9 +77,15 @@ Migrated from languages-ng #041.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 src/OBJ/java/spec.plcc has no :import block containing only import runtime.LanguageError;
-- [ ] #2 OBJ's Java and Python specs place Program/Eval/Define after the free-standing value classes, as the JavaScript spec does
-- [ ] #3 In src/OBJ/java/spec.plcc every :import block precedes the other blocks of its class
-- [ ] #4 Generated Python source is unchanged, and generated Java source differs only by 26 removed duplicate LanguageError imports
-- [ ] #5 The full test suite passes
+- [x] #1 src/OBJ/java/spec.plcc has no :import block containing only import runtime.LanguageError;
+- [x] #2 OBJ's Java and Python specs place Program/Eval/Define after the free-standing value classes, as the JavaScript spec does
+- [x] #3 In src/OBJ/java/spec.plcc every :import block precedes the other blocks of its class
+- [x] #4 Generated Python source is unchanged, and generated Java source differs only by 26 removed duplicate LanguageError imports
+- [x] #5 The full test suite passes
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deleted 26 redundant LanguageError :import blocks from OBJ's Java spec, moved Program/Eval/Define after the free-standing value classes in the Java and Python specs, and put every Java :import block before its class. Verified by comparing generated source (Python identical; Java differs only by the 26 duplicate imports), all 217 tests passing locally, and green CI on https://github.com/ourPLCC/languages-ng/pull/30 (merged as 73539e1).
+<!-- SECTION:FINAL_SUMMARY:END -->
