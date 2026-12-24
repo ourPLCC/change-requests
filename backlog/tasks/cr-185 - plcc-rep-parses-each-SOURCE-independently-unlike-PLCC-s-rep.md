@@ -1,9 +1,11 @@
 ---
 id: CR-185
 title: 'plcc-rep parses each SOURCE independently, unlike PLCC''s `rep`'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-08-11'
+updated_date: '2026-12-24 17:48'
 labels: []
 dependencies: []
 type: docs
@@ -74,3 +76,16 @@ affected example is a two-file program built exactly this way.
 
 Migrated from plcc-ng #185.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 docs/migration.md has a Breaking behavior changes entry saying each SOURCE is parsed separately, with cat f1 f2 | plcc-rep as the way to get the old behavior
+- [ ] #2 The rep row of the migration command table notes the change
+- [ ] #3 The plcc-scan, plcc-parse, and plcc-rep pages say each SOURCE is handled separately
+<!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Decided with Stoney 2026-12-24: document the difference; plcc-rep keeps parsing each SOURCE separately. Done in one PR with CR-1052.
+<!-- SECTION:NOTES:END -->
