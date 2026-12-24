@@ -5,11 +5,13 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-24 18:18'
+updated_date: '2026-12-24 18:27'
 labels: []
 dependencies: []
 references:
   - 'https://github.com/ourPLCC/plcc-ng/issues/319'
+  - ../../../plcc-ng/dev-docs/specs/2026-12-24-command-help-text-design.md
+  - 'https://github.com/ourPLCC/plcc-ng/pull/355'
 type: fix
 project: plcc-ng
 ordinal: 42000
