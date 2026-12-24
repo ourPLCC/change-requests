@@ -1,0 +1,38 @@
+---
+id: CR-1055
+title: Emitters silently discard hooks whose target class cannot take them
+status: To Do
+assignee: []
+created_date: '2026-12-24 21:15'
+labels: []
+dependencies: []
+type: fix
+project: plcc-ng
+ordinal: 46000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+A spec author who writes a hook on a class that cannot take it gets no error: the emitter drops the block and exits 0, and the author is left to work out why their code has no effect.
+
+Confirmed by running the emitters on a model with these fragments:
+
+| Hook | Silently dropped by |
+| --- | --- |
+| `:init` on an abstract class | Java, JavaScript |
+| `:top`, `:import` or `:init` on a class that is not in the grammar, such as a misspelled name | Java, JavaScript, Python |
+
+Haskell already rejects a hook on a name that is not one of its modules, in [validate.py](../../../plcc-ng/src/plcc/lang/ext/haskell/validate.py). Python renders `:init` on an abstract class, so it is not affected by the first case. An unmodified block on an unknown class name is a separate file, and is meant to work.
+
+Specs that contain one of these ignored blocks build today and will start failing.
+
+Found while working on CR-1054, which covers hooks that a language does not support on any class. Related: CR-197 (hook vocabulary).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 plcc-java-emit and plcc-javascript-emit reject an ':init' fragment on an abstract class with an error naming the class and the hook, and exit nonzero
+- [ ] #2 plcc-java-emit, plcc-javascript-emit and plcc-python-emit reject a hook on a class that is not in the grammar with an error naming the class and the hook, and exit nonzero
+- [ ] #3 Specs without such hooks, including ones with standalone files, generate the same output as before
+<!-- AC:END -->
