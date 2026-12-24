@@ -7,9 +7,12 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-12'
-updated_date: '2026-12-24 21:14'
+updated_date: '2026-12-24 21:24'
 labels: []
 dependencies: []
+references:
+  - >-
+    ../../../languages-ng/dev-docs/specs/2026-12-24-obj-spec-readability-design.md
 type: refactor
 project: languages-ng
 ---
@@ -71,3 +74,12 @@ three-target cross-check described in that review rather than a full
 
 Migrated from languages-ng #041.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 src/OBJ/java/spec.plcc has no :import block containing only import runtime.LanguageError;
+- [ ] #2 OBJ's Java and Python specs place Program/Eval/Define after the free-standing value classes, as the JavaScript spec does
+- [ ] #3 In src/OBJ/java/spec.plcc every :import block precedes the other blocks of its class
+- [ ] #4 Generated Python source is unchanged, and generated Java source differs only by 26 removed duplicate LanguageError imports
+- [ ] #5 The full test suite passes
+<!-- AC:END -->
