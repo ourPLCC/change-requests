@@ -1,11 +1,11 @@
 ---
 id: CR-1048
 title: plcc-parse shows - instead of the source file's name
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-24 17:12'
+updated_date: '2026-12-24 17:30'
 labels: []
 dependencies: []
 references:
@@ -25,8 +25,14 @@ ordinal: 39000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 plcc-parse with file arguments shows each file name in the tree locations, including when given several files
-- [ ] #2 Parse errors from plcc-parse and plcc-rep name the source file they came from
-- [ ] #3 Input from stdin is still reported as it is today
-- [ ] #4 Examples in docs/ that show these locations match the new output
+- [x] #1 plcc-parse with file arguments shows each file name in the tree locations, including when given several files
+- [x] #2 Parse errors from plcc-parse and plcc-rep name the source file they came from
+- [x] #3 Input from stdin is still reported as it is today
+- [x] #4 Examples in docs/ that show these locations match the new output
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed TreePipeline to pass the source name to plcc-tokens, so plcc-parse trees and plcc-parse/plcc-rep parse errors name their file; stdin is still '-'. Updated the subtraction example in docs/language-guide/examples.md and its fixtures. Verified by new unit and command tests and by all CI checks on plcc-ng PR #353.
+<!-- SECTION:FINAL_SUMMARY:END -->
