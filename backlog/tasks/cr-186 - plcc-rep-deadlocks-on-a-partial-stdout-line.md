@@ -1,9 +1,11 @@
 ---
 id: CR-186
-title: 'plcc-rep deadlocks on a partial stdout line'
-status: To Do
-assignee: []
+title: plcc-rep deadlocks on a partial stdout line
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-08-11'
+updated_date: '2026-12-25 17:02'
 labels: []
 dependencies: []
 type: fix
