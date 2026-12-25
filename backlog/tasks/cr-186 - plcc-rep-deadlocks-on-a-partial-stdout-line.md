@@ -5,9 +5,12 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-11'
-updated_date: '2026-12-25 17:02'
+updated_date: '2026-12-25 17:12'
 labels: []
 dependencies: []
+references:
+  - >-
+    https://github.com/ourPLCC/plcc-ng/blob/main/dev-docs/specs/2026-12-25-rep-partial-stdout-line-design.md
 type: fix
 project: plcc-ng
 ---
@@ -85,3 +88,12 @@ own cost, described in CR-187.
 
 Migrated from plcc-ng #186.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 When a semantic action writes text without a trailing newline and then returns, plcc-rep prints the text on its own line, then the result, and continues the session
+- [ ] #2 The same holds when the action ends in a LanguageError or a runtime error; a specification error is shown and ends the session
+- [ ] #3 Under --verbose-format=json the stray text and the record are on separate lines
+- [ ] #4 Command tests cover the Python and JavaScript targets under a timeout
+- [ ] #5 The language guide describes how plcc-rep shows stray stdout text
+<!-- AC:END -->
