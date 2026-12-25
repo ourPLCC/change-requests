@@ -1,11 +1,11 @@
 ---
 id: CR-186
 title: plcc-rep deadlocks on a partial stdout line
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-08-11'
-updated_date: '2026-12-25 17:12'
+updated_date: '2026-12-25 18:37'
 labels: []
 dependencies: []
 references:
@@ -90,9 +90,15 @@ Migrated from plcc-ng #186.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 When a semantic action writes text without a trailing newline and then returns, plcc-rep prints the text on its own line, then the result, and continues the session
-- [ ] #2 The same holds when the action ends in a LanguageError or a runtime error; a specification error is shown and ends the session
-- [ ] #3 Under --verbose-format=json the stray text and the record are on separate lines
-- [ ] #4 Command tests cover the Python and JavaScript targets under a timeout
-- [ ] #5 The language guide describes how plcc-rep shows stray stdout text
+- [x] #1 When a semantic action writes text without a trailing newline and then returns, plcc-rep prints the text on its own line, then the result, and continues the session
+- [x] #2 The same holds when the action ends in a LanguageError or a runtime error; a specification error is shown and ends the session
+- [x] #3 Under --verbose-format=json the stray text and the record are on separate lines
+- [x] #4 Command tests cover the Python and JavaScript targets under a timeout
+- [x] #5 The language guide describes how plcc-rep shows stray stdout text
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed plcc-rep to split a line that joins stray stdout text to a record: it prints the text on its own line, handles the record as usual, and the session continues. Stray text that Python's json refuses to parse (very long numbers, very deep nesting) no longer ends the session with a traceback. The language guide and the extension guide describe the behavior. Verified by unit tests for each record kind and the JSON format, by command tests on real Python and JavaScript specs under a timeout (both timed out before the fix), and by CI on plcc-ng PR #360, merged 2026-12-25. Known limitation: stray text that itself ends in a complete record of a known kind is taken for the response; a supported way to print is CR-187.
+<!-- SECTION:FINAL_SUMMARY:END -->
