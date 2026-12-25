@@ -1,11 +1,15 @@
 ---
 id: CR-1056
 title: An unknown hook name is silently accepted
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-25 15:45'
+updated_date: '2026-12-25 16:02'
 labels: []
 dependencies: []
+references:
+  - ../../../plcc-ng/dev-docs/specs/2026-12-25-reject-misplaced-hooks-design.md
 type: fix
 project: plcc-ng
 ordinal: 47000
@@ -34,6 +38,6 @@ Related: CR-197 (hook vocabulary), where this was first noted, and CR-1055 (hook
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 plcc-make rejects a locator whose hook name is not top, import, class, init or body with an error that shows the offending line, and exits nonzero, for classes in the grammar and for other names
-- [ ] #2 Specs that use only known hook names, including ':body' and locators with no hook name, generate the same output as before
+- [ ] #1 plcc-make rejects a locator whose hook name is not top, import, class, init, body or file with an error that shows the offending line, and exits nonzero, for classes in the grammar and for other names
+- [ ] #2 Specs that use only known hook names, including ':body', ':file' on a name not in the grammar, and locators with no hook name, generate the same output as before
 <!-- AC:END -->
