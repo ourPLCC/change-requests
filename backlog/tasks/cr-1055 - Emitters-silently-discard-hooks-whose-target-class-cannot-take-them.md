@@ -1,11 +1,15 @@
 ---
 id: CR-1055
 title: Emitters silently discard hooks whose target class cannot take them
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-24 21:15'
+updated_date: '2026-12-25 16:02'
 labels: []
 dependencies: []
+references:
+  - ../../../plcc-ng/dev-docs/specs/2026-12-25-reject-misplaced-hooks-design.md
 type: fix
 project: plcc-ng
 ordinal: 46000
@@ -35,4 +39,6 @@ Found while working on CR-1054, which covers hooks that a language does not supp
 - [ ] #1 plcc-java-emit and plcc-javascript-emit reject an ':init' fragment on an abstract class with an error naming the class and the hook, and exit nonzero
 - [ ] #2 plcc-java-emit, plcc-javascript-emit and plcc-python-emit reject a hook on a class that is not in the grammar with an error naming the class and the hook, and exit nonzero
 - [ ] #3 Specs without such hooks, including ones with standalone files, generate the same output as before
+- [ ] #4 Every emitter rejects a ':file' fragment on a class that is in the grammar with an error naming the class and the hook, and exits nonzero
+- [ ] #5 The language guides say which hooks are errors on which classes
 <!-- AC:END -->
