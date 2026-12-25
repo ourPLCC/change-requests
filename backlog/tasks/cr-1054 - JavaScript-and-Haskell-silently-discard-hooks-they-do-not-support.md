@@ -1,11 +1,11 @@
 ---
 id: CR-1054
 title: JavaScript and Haskell silently discard hooks they do not support
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 21:08'
-updated_date: '2026-12-24 21:16'
+updated_date: '2026-12-25 15:40'
 labels: []
 dependencies: []
 references:
@@ -37,8 +37,14 @@ Found while working on CR-196, which fixed the same silent discard for Java's `t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 plcc-javascript-emit rejects a ':class' fragment with an error naming the class and the hook, and exits nonzero
-- [ ] #2 plcc-haskell-emit rejects ':class' and ':init' fragments with an error naming the class and the hook, and exits nonzero
-- [ ] #3 Specs that do not use those hooks generate the same output as before
-- [ ] #4 The JavaScript and Haskell guides say that using an unsupported hook is an error
+- [x] #1 plcc-javascript-emit rejects a ':class' fragment with an error naming the class and the hook, and exits nonzero
+- [x] #2 plcc-haskell-emit rejects ':class' and ':init' fragments with an error naming the class and the hook, and exits nonzero
+- [x] #3 Specs that do not use those hooks generate the same output as before
+- [x] #4 The JavaScript and Haskell guides say that using an unsupported hook is an error
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+plcc-javascript-emit now rejects ':class' fragments, and plcc-haskell-emit rejects ':class' and ':init', instead of dropping them: each offending block is reported by class and hook, nothing is written, and the exit status is 1. The JavaScript and Haskell guides say that using such a hook is an error. Merged in https://github.com/ourPLCC/plcc-ng/pull/358 and tagged v2.0.12. Verified by new unit tests for the shared check and both emitters, a byte-identical comparison of both emitters' output with main on sample models without these hooks, and passing CI, including the Haskell roundtrip and packaging tests. Hooks dropped because of the class they target are CR-1055.
+<!-- SECTION:FINAL_SUMMARY:END -->
