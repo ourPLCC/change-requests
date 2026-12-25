@@ -9,8 +9,7 @@ updated_date: '2026-12-25 17:12'
 labels: []
 dependencies: []
 references:
-  - >-
-    https://github.com/ourPLCC/plcc-ng/blob/main/dev-docs/specs/2026-12-25-rep-partial-stdout-line-design.md
+  - ../../../plcc-ng/dev-docs/specs/2026-12-25-rep-partial-stdout-line-design.md
 type: fix
 project: plcc-ng
 ---
