@@ -1,11 +1,11 @@
 ---
 id: CR-1056
 title: An unknown hook name is silently accepted
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-25 15:45'
-updated_date: '2026-12-25 16:02'
+updated_date: '2026-12-25 16:36'
 labels: []
 dependencies: []
 references:
@@ -38,6 +38,12 @@ Related: CR-197 (hook vocabulary), where this was first noted, and CR-1055 (hook
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 plcc-make rejects a locator whose hook name is not top, import, class, init, body or file with an error that shows the offending line, and exits nonzero, for classes in the grammar and for other names
-- [ ] #2 Specs that use only known hook names, including ':body', ':file' on a name not in the grammar, and locators with no hook name, generate the same output as before
+- [x] #1 plcc-make rejects a locator whose hook name is not top, import, class, init, body or file with an error that shows the offending line, and exits nonzero, for classes in the grammar and for other names
+- [x] #2 Specs that use only known hook names, including ':body', ':file' on a name not in the grammar, and locators with no hook name, generate the same output as before
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The semantic validator now rejects a hook name other than top, import, class, init, body or file, so plcc-make shows the offending line, lists the valid names and exits 1. ':file' is accepted because the language guides document it. Merged in https://github.com/ourPLCC/plcc-ng/pull/359 and tagged v2.0.13. Verified by new validator unit tests, a plcc-make command test covering a grammar class and another name, a byte-identical comparison of all four emitters' output with v2.0.12 on sample specs using the known hooks, and passing CI.
+<!-- SECTION:FINAL_SUMMARY:END -->
