@@ -1,11 +1,11 @@
 ---
 id: CR-1055
 title: Emitters silently discard hooks whose target class cannot take them
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 21:15'
-updated_date: '2026-12-25 16:02'
+updated_date: '2026-12-25 16:36'
 labels: []
 dependencies: []
 references:
@@ -36,9 +36,15 @@ Found while working on CR-1054, which covers hooks that a language does not supp
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 plcc-java-emit and plcc-javascript-emit reject an ':init' fragment on an abstract class with an error naming the class and the hook, and exit nonzero
-- [ ] #2 plcc-java-emit, plcc-javascript-emit and plcc-python-emit reject a hook on a class that is not in the grammar with an error naming the class and the hook, and exit nonzero
-- [ ] #3 Specs without such hooks, including ones with standalone files, generate the same output as before
-- [ ] #4 Every emitter rejects a ':file' fragment on a class that is in the grammar with an error naming the class and the hook, and exits nonzero
-- [ ] #5 The language guides say which hooks are errors on which classes
+- [x] #1 plcc-java-emit and plcc-javascript-emit reject an ':init' fragment on an abstract class with an error naming the class and the hook, and exit nonzero
+- [x] #2 plcc-java-emit, plcc-javascript-emit and plcc-python-emit reject a hook on a class that is not in the grammar with an error naming the class and the hook, and exit nonzero
+- [x] #3 Specs without such hooks, including ones with standalone files, generate the same output as before
+- [x] #4 Every emitter rejects a ':file' fragment on a class that is in the grammar with an error naming the class and the hook, and exits nonzero
+- [x] #5 The language guides say which hooks are errors on which classes
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The Java, JavaScript and Python emitters now reject a hook on a name that is not in the grammar, Java and JavaScript reject ':init' on an abstract class, and all four emitters reject ':file' on a grammar class. Each offending block is reported by class and hook, nothing is written, and the exit status is 1. The language guides say which hooks are errors. Merged in https://github.com/ourPLCC/plcc-ng/pull/359 and tagged v2.0.13. Verified by new unit tests for the shared check, the model builder and each emitter, a byte-identical comparison of all four emitters' output with v2.0.12 on sample specs that include standalone files, and passing CI, including the Java corpus, Haskell roundtrip and packaging tests.
+<!-- SECTION:FINAL_SUMMARY:END -->
