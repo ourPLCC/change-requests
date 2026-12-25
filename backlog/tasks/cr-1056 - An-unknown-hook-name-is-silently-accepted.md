@@ -1,0 +1,39 @@
+---
+id: CR-1056
+title: An unknown hook name is silently accepted
+status: To Do
+assignee: []
+created_date: '2026-12-25 15:45'
+labels: []
+dependencies: []
+type: fix
+project: plcc-ng
+ordinal: 47000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+A spec author who misspells a hook name gets no error. The build exits 0 and the code goes somewhere the author did not ask for, so the mistake surfaces later, if at all, as a confusing runtime error.
+
+Reproduced on v2.0.12 with a Python spec whose grammar defines `Prog`:
+
+| Locator | Result |
+| --- | --- |
+| `Prog:imprt` | exit 0; the block is placed in the body of class `Prog`, as if it were `Prog:body` |
+| `Helper:imprt` | exit 0; the block becomes a separate file, `Helper.py`, as if it were plain `Helper` |
+
+`_compute_kind` in [build_model.py](../../../plcc-ng/src/plcc/model/build_model.py) recognises only `top`, `import`, `class` and `init`; any other name falls through to `body` or `file`. That includes `body` itself, which works only by falling through, so a fix must keep accepting it. A name with a capital letter, such as `Prog:Import`, is already rejected by [validation.py](../../../plcc-ng/src/plcc/spec/semantics/validation.py) as an invalid class name.
+
+This should land before any new hook names are added (CR-197). Otherwise a spec that uses a new name, such as `Prog:before`, builds cleanly on an older plcc-ng with the code in the wrong place.
+
+Specs that contain an unknown hook name build today and will start failing.
+
+Related: CR-197 (hook vocabulary), where this was first noted, and CR-1055 (hooks whose target class cannot take them).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 plcc-make rejects a locator whose hook name is not top, import, class, init or body with an error that shows the offending line, and exits nonzero, for classes in the grammar and for other names
+- [ ] #2 Specs that use only known hook names, including ':body' and locators with no hook name, generate the same output as before
+<!-- AC:END -->
