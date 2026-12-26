@@ -1,9 +1,11 @@
 ---
 id: CR-1058
 title: A code block before the semantic section crashes with a traceback
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-25 16:55'
+updated_date: '2026-12-26 19:55'
 labels: []
 dependencies: []
 type: fix
