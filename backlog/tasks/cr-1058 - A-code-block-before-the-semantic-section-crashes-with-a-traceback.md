@@ -10,7 +10,7 @@ labels: []
 dependencies: []
 references:
   - >-
-    https://github.com/ourPLCC/plcc-ng/blob/main/dev-docs/specs/2026-12-26-reject-misplaced-code-blocks-design.md
+    ../../../plcc-ng/dev-docs/specs/2026-12-26-reject-misplaced-code-blocks-design.md
 type: fix
 project: plcc-ng
 ordinal: 49000
