@@ -1,9 +1,11 @@
 ---
 id: CR-1057
 title: Python guide wrongly says abstract classes have no constructor
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@StoneyJackson'
 created_date: '2026-12-25 16:39'
+updated_date: '2026-12-26 19:51'
 labels: []
 dependencies: []
 type: docs
