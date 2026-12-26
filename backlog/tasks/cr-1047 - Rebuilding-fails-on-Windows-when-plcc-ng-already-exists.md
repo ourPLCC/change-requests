@@ -1,11 +1,11 @@
 ---
 id: CR-1047
 title: Rebuilding fails on Windows when plcc-ng/ already exists
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-26 18:48'
+updated_date: '2026-12-26 19:46'
 labels: []
 dependencies: []
 references:
@@ -32,10 +32,20 @@ The Java and JavaScript emitters delete and recopy their runtime the same way, a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rebuilding with an existing plcc-ng directory succeeds when the system refuses to remove a read-only directory in it, shown by a test whose simulated refusal lasts until the attribute is cleared
-- [ ] #2 The same holds for the Python, Java, and JavaScript emitters, and for plcc-make when the spec path changes
-- [ ] #3 When the old output still cannot be removed, plcc-make and the emitters report which path is blocked and what to do, without a traceback, and the next build does not treat the partly deleted output as current
-- [ ] #4 After a rebuild, the runtime directory holds the current runtime files, with no stale ones left over
-- [ ] #5 On a Windows host, in a OneDrive folder after syncing finishes, a rebuild after a spec change works for Python, Java, and JavaScript
-- [ ] #6 The installation page recommends keeping projects outside OneDrive
+- [x] #1 Rebuilding with an existing plcc-ng directory succeeds when the system refuses to remove a read-only directory in it, shown by a test whose simulated refusal lasts until the attribute is cleared
+- [x] #2 The same holds for the Python, Java, and JavaScript emitters, and for plcc-make when the spec path changes
+- [x] #3 When the old output still cannot be removed, plcc-make and the emitters report which path is blocked and what to do, without a traceback, and the next build does not treat the partly deleted output as current
+- [x] #4 After a rebuild, the runtime directory holds the current runtime files, with no stale ones left over
+- [x] #5 On a Windows host, in a OneDrive folder after syncing finishes, a rebuild after a spec change works for Python, Java, and JavaScript
+- [x] #6 The installation page recommends keeping projects outside OneDrive
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Rebuilds now succeed over output that OneDrive marked read-only. A shared helper, remove_tree in src/plcc/build/remove.py, makes a refused item writable and retries; the Python, Java, and JavaScript emitters and plcc-make use it. If something still cannot be removed, the command names the blocked path and what to do. plcc-make deletes the build sentinel before the build directory. The installation page recommends keeping projects outside OneDrive.
+
+Merged in https://github.com/ourPLCC/plcc-ng/pull/361 and released in v2.0.15.
+
+Verified by unit tests that simulate a refusal lasting until the item is writable (AC 1 to 4), and by hand on Windows 11 in a OneDrive folder after syncing finished (AC 2 to 5): with every output directory read-only, 2.0.14 failed with WinError 5 for Python, Java, JavaScript, and a change of spec path, and the branch rebuilt all four with no stale files. With another process using the runtime directory, the build stopped with the new message and recovered once that process ended. bin/release/verify.bash passed for v2.0.15.
+<!-- SECTION:FINAL_SUMMARY:END -->
