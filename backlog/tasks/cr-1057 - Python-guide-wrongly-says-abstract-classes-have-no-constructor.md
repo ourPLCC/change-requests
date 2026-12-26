@@ -1,11 +1,11 @@
 ---
 id: CR-1057
 title: Python guide wrongly says abstract classes have no constructor
-status: In Progress
+status: Done
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-25 16:39'
-updated_date: '2026-12-26 19:51'
+updated_date: '2026-12-26 19:54'
 labels: []
 dependencies: []
 type: docs
@@ -23,6 +23,12 @@ Found while working on CR-1055.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Python guide no longer says that abstract classes have no constructor
-- [ ] #2 The Python guide says that ':init' works on an abstract class
+- [x] #1 The Python guide no longer says that abstract classes have no constructor
+- [x] #2 The Python guide says that ':init' works on an abstract class
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Changed the abstract-class tip in the Python guide to say that init fragments work on abstract classes and run before the subclass's own fields are assigned (plcc-ng PR #362). Verified by running a spec with init on an abstract class and its subclass through plcc-rep, by bin/test/docs.bash and bin/docs/build.bash, and by reading the merged page on main.
+<!-- SECTION:FINAL_SUMMARY:END -->
