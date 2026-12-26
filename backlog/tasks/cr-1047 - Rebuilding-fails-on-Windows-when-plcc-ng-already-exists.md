@@ -5,11 +5,12 @@ status: In Progress
 assignee:
   - '@StoneyJackson'
 created_date: '2026-12-24 17:06'
-updated_date: '2026-12-26 18:47'
+updated_date: '2026-12-26 18:48'
 labels: []
 dependencies: []
 references:
   - 'https://github.com/ourPLCC/plcc-ng/issues/328'
+  - ../../../plcc-ng/dev-docs/specs/2026-12-26-remove-read-only-output-design.md
 type: fix
 project: plcc-ng
 ordinal: 38000
